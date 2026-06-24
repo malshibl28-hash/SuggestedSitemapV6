@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>المخططات الهيكلية لموقع الاتحاد السعودي لكرة القدم</title>
+<meta name="robots" content="noindex, nofollow" />
+<style>
+  :root{
+    --accent:#006B3F;
+    --accent-dark:#004d2c;
+    --ink:#1a1a1a;
+    --line:#cfcfcf;
+    --line-strong:#9a9a9a;
+    --box:#ededed;
+    --box-2:#e3e3e3;
+    --label:#6b7280;
+    --chrome:#23262b;
+    --chrome-2:#15171a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+    background:#2d2d2d;color:var(--ink);
+    display:flex;flex-direction:column;height:100%;
+  }
+  .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+
+  /* ---------- top chrome ---------- */
+  .chrome{position:sticky;top:0;z-index:50;background:var(--chrome-2);border-bottom:1px solid #000;flex-shrink:0}
+  .chrome-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px}
+  .brand{display:flex;align-items:center;gap:8px;padding-right:12px;border-right:1px solid #333}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent)}
+  .brand .txt{color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em}
+  select.pagesel{background:#2a2d33;color:#e5e7eb;font-size:12px;padding:6px 10px;border:1px solid #3a3f47;flex:1;min-width:180px;max-width:340px}
+  .toggle{display:flex;border:1px solid #3a3f47;overflow:hidden;font-size:12px}
+  .toggle button{padding:6px 12px;border:0;cursor:pointer;color:#9aa0a8;background:#1f2329}
+  .toggle button.on{background:var(--accent);color:#fff}
+  .crumbtxt{color:#7d828b;font-size:11px;margin-left:auto}
+  .chips{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:0 14px 8px}
+  .chips .lbl{color:#5a5f68;font-size:11px;flex-shrink:0;margin-right:4px}
+  .chip{font-size:11px;padding:4px 9px;white-space:nowrap;border:0;cursor:pointer;background:#343a42;color:#9aa0a8;flex-shrink:0}
+  .chip.on{background:var(--accent);color:#fff}
+  .chip-sec{color:#4b5059;font-size:10px;padding:0 2px;flex-shrink:0;text-transform:uppercase;letter-spacing:.08em}
+
+  /* ---------- canvas ---------- */
+  .stage{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:24px}
+  .device{background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;flex-shrink:0}
+  .device-bar{background:#f1f1f1;border-bottom:2px solid #d4d4d4;padding:5px 14px;display:flex;justify-content:space-between;align-items:center}
+  .device-bar span{font-size:11px;color:#888}
+  .page{}
+
+  /* ---------- wireframe primitives ---------- */
+  .ph{background:repeating-linear-gradient(135deg,#e9e9e9 0 10px,#e1e1e1 10px 20px);
+      border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+      color:#9aa0a8;font-size:11px;letter-spacing:.06em;text-transform:uppercase;position:relative}
+  .ph::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(to top right,transparent calc(50% - 1px),#d4d4d4,transparent calc(50% + 1px)),
+      linear-gradient(to bottom right,transparent calc(50% - 1px),#d4d4d4,transparent calc(50% + 1px));opacity:.5;pointer-events:none}
+  .bar{background:var(--box);border:1px solid var(--line)}
+  .line{height:9px;background:var(--box-2);border-radius:1px}
+  .line.s{width:40%}.line.m{width:65%}.line.l{width:88%}.line.xl{width:100%}
+  .pill{display:inline-block;border:1px solid var(--line-strong);padding:5px 12px;font-size:12px;color:#555;background:#f6f6f6}
+  .pill.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btnph{display:inline-block;background:var(--accent);color:#fff;font-size:12px;padding:8px 16px;font-weight:600}
+  .btnph.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .lnk{color:var(--accent);font-size:12px;font-weight:600}
+  .lnk::after{content:" >"}
+
+  /* section annotation */
+  .sec{position:relative;border-top:1px dashed #dcdcdc}
+  .sec:first-child{border-top:0}
+  .sec-tag{position:absolute;top:0;right:0;background:var(--ink);color:#fff;font-size:9.5px;
+    letter-spacing:.05em;padding:3px 8px;z-index:5;opacity:.86;text-transform:uppercase;font-family:"JetBrains Mono",monospace}
+  .sec-in{padding:34px 0}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .device.mob .wrap{padding:0 16px}
+  .sectitle{font-size:18px;font-weight:800;color:#2b2b2b;margin:0 0 4px}
+  .secsub{font-size:12px;color:#888;margin:0 0 18px}
+
+  /* header */
+  .util{background:#2b2f36;color:#cfd3d8;font-size:11px}
+  .util .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px}
+  .util a{color:#cfd3d8;cursor:pointer;padding:0 7px}
+  .util .grp{display:flex;align-items:center}
+  .nav{background:#fff;border-bottom:1px solid #e3e3e3}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:14px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .mark{width:46px;height:46px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;letter-spacing:.04em}
+  .logo b{font-size:17px;font-weight:900;color:#1a1a1a;line-height:1;display:block}
+  .logo small{font-size:11px;color:#9aa0a8}
+  .menu{display:flex;gap:18px;align-items:center;flex:1;justify-content:center;flex-wrap:wrap}
+  .menu a{font-size:12px;font-weight:700;letter-spacing:.04em;color:#3a3a3a;cursor:pointer;padding:6px 0;border-bottom:2px solid transparent;text-transform:uppercase}
+  .menu a.active{color:var(--accent);border-color:var(--accent)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .searchbox{display:flex;align-items:center;border:1px solid var(--line);padding:7px 10px;font-size:12px;color:#999;gap:8px;min-width:150px}
+  .searchbox .ico{width:13px;height:13px;border:2px solid #aaa;border-radius:50%;position:relative}
+  .signin{font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:7px 14px;cursor:pointer}
+  .burger{display:flex;flex-direction:column;gap:4px;cursor:pointer}
+  .burger span{width:22px;height:2px;background:#333}
+
+  /* breadcrumb + tabs */
+  .crumb{background:#f7f7f7;border-bottom:1px solid #ececec;font-size:11px;color:#777}
+  .crumb .wrap{padding-top:9px;padding-bottom:9px}
+  .crumb b{color:#444}
+  .tabs{background:#fff;border-bottom:1px solid #e3e3e3;overflow-x:auto}
+  .tabs .wrap{display:flex;gap:6px;padding-top:0;padding-bottom:0}
+  .tabs a{font-size:11px;font-weight:600;color:#666;padding:13px 12px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent}
+  .tabs a.active{color:var(--accent);border-color:var(--accent)}
+  .tabs.qa a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* grids */
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .device.mob .g2,.device.mob .g3,.device.mob .g4{grid-template-columns:1fr}
+  .card{border:1px solid var(--line);background:#fff}
+  .card .body{padding:14px}
+  .card .body .line{margin-top:8px}
+  .cat{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .date{font-size:10px;color:#aaa}
+
+  /* footer */
+  .ft{background:#1c1f24;color:#aab0b8}
+  .ft .wrap{padding-top:40px;padding-bottom:28px}
+  .ft-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:26px}
+  .device.mob .ft-top{grid-template-columns:1fr 1fr}
+  .ft h5{font-size:11px;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+  .ft ul{list-style:none;margin:0;padding:0}
+  .ft li{font-size:12px;color:#9aa0a8;padding:4px 0;cursor:pointer}
+  .ft .social{display:flex;gap:8px;margin-top:14px}
+  .ft .social i{width:30px;height:30px;border:1px solid #3a3f47;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9aa0a8;font-style:normal}
+  .ft-bottom{border-top:1px solid #2c3036;margin-top:26px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .ft-bottom a{font-size:11px;color:#7d828b;cursor:pointer}
+  .ft-legal{font-size:11px;color:#5f646c}
+
+  /* misc components */
+  .hero{position:relative}
+  .hero .ph{height:360px}
+  .device.mob .hero .ph{height:200px}
+  .hero-cap{position:absolute;left:40px;bottom:34px;max-width:520px}
+  .device.mob .hero-cap{left:16px;bottom:18px;right:16px}
+  .hero-cap h2{color:#fff;font-size:30px;font-weight:900;margin:0 0 10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .device.mob .hero-cap h2{font-size:20px}
+  .hero-cap p{color:#eee;font-size:13px;margin:0 0 14px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .hero-nav{position:absolute;right:24px;bottom:24px;display:flex;gap:8px}
+  .hero-nav i{width:34px;height:34px;border:1px solid rgba(255,255,255,.7);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;background:rgba(0,0,0,.25)}
+  .match{border:1px solid var(--line);padding:16px;text-align:center}
+  .match .comp{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.06em}
+  .match .teams{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0}
+  .match .crest{width:48px;height:48px;background:var(--box);border:1px solid var(--line);border-radius:50%}
+  .match .score{font-size:26px;font-weight:900}
+  .filterbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .dd{border:1px solid var(--line);padding:9px 12px;font-size:12px;color:#666;min-width:160px;display:flex;justify-content:space-between;gap:18px}
+  .dd::after{content:"v";color:#aaa}
+  .filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .filt .pill{cursor:pointer}
+  .pag{display:flex;gap:6px;justify-content:center;margin-top:26px}
+  .pag i{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#666;cursor:pointer}
+  .pag i.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .form{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+  .device.mob .form{grid-template-columns:1fr}
+  .form .ph{height:auto;min-height:260px}
+  .form .fields{padding:30px}
+  .field{border:1px solid var(--line);padding:11px 12px;font-size:12px;color:#aaa;margin-bottom:12px}
+  .error{text-align:center;padding:70px 20px}
+  .error .big{font-size:64px;font-weight:900;color:var(--accent)}
+  .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .device.mob .logos{grid-template-columns:1fr 1fr}
+  .logos .ph{height:78px}
+  .cta{background:var(--accent);color:#fff;text-align:center}
+  .cta .wrap{padding-top:40px;padding-bottom:40px}
+  .cta h3{font-size:22px;font-weight:900;margin:0 0 8px}
+  .cta p{font-size:13px;opacity:.9;margin:0 0 18px}
+  .cta .btnph{background:#fff;color:var(--accent)}
+  .tagcloud{display:flex;flex-wrap:wrap;gap:8px}
+  .selector{border:1px solid var(--line);padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .intro{max-width:760px}
+  .intro p.body{font-size:13px;color:#666;line-height:1.7;margin-top:8px}
+
+/* Full-width desktop navigation fix */
+.nav .wrap{
+  max-width:none;
+  width:100%;
+  padding-left:28px;
+  padding-right:28px;
+  justify-content:flex-start;
+  gap:18px;
+}
+.nav .logo{
+  flex:0 0 auto;
+  min-width:156px;
+}
+.nav .menu{
+  flex:1 1 auto;
+  min-width:0;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  gap:10px;
+}
+.nav .menu a{
+  white-space:nowrap;
+  font-size:11px;
+  letter-spacing:.02em;
+  flex:0 0 auto;
+}
+.nav .nav-right{
+  flex:0 0 auto;
+  gap:10px;
+}
+.nav .searchbox{
+  min-width:125px;
+  width:140px;
+}
+.nav .signin{
+  white-space:nowrap;
+  padding-left:13px;
+  padding-right:13px;
+}
+
+/* Keep the header usable inside the mobile preview */
+.device.mob .nav .wrap{
+  padding-left:16px;
+  padding-right:16px;
+  justify-content:space-between;
+}
+.device.mob .nav .menu{
+  display:none;
+}
+.device.mob .nav-right .searchbox{
+  display:none;
+}
+.device.mob .nav .logo{
+  min-width:0;
+}
+
+
+/* FIFA-inspired calendar timeline */
+.calendar-choice-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:18px;
+}
+.calendar-choice-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--line);
+  padding:8px 10px 8px 12px;
+  background:#fff;
+}
+.calendar-choice-box label{
+  font-size:11px;
+  font-weight:800;
+  color:#555;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.calendar-choice-box select{
+  min-width:130px;
+  border:0;
+  background:#f5f5f5;
+  padding:8px 10px;
+  color:#333;
+  font-size:12px;
+  outline:0;
+}
+.calendar-timeline-scroll{
+  overflow-x:auto;
+  padding:2px 2px 18px;
+}
+.calendar-timeline{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(230px,1fr));
+  gap:24px;
+  min-width:1010px;
+  padding:4px 18px 0;
+}
+.calendar-line{
+  position:absolute;
+  top:91px;
+  left:40px;
+  right:40px;
+  height:2px;
+  background:#d5d5d5;
+}
+.calendar-time-item{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.calendar-date-block{
+  width:76px;
+  height:76px;
+  border:1px solid var(--line-strong);
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.calendar-date-block strong{
+  font-size:24px;
+  line-height:1;
+  color:var(--accent);
+}
+.calendar-date-block span{
+  font-size:11px;
+  font-weight:800;
+  margin-top:4px;
+}
+.calendar-date-block small{
+  font-size:9px;
+  color:#999;
+  margin-top:2px;
+}
+.calendar-node{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid #fff;
+  box-shadow:0 0 0 2px var(--accent);
+  margin-top:8px;
+  z-index:2;
+}
+.calendar-event-card{
+  width:100%;
+  margin-top:18px;
+  border:1px solid var(--line);
+  background:#fff;
+  padding:16px;
+  min-height:132px;
+}
+.calendar-event-title{
+  font-size:14px;
+  font-weight:800;
+  margin:5px 0;
+}
+.calendar-list-card{
+  margin-bottom:12px;
+}
+.calendar-list-body{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.calendar-date-list{
+  flex:0 0 76px;
+}
+.calendar-list-copy{
+  flex:1;
+}
+.device.mob .calendar-choice-row{
+  align-items:stretch;
+  flex-direction:column;
+}
+.device.mob .calendar-choice-box{
+  justify-content:space-between;
+}
+.device.mob .calendar-choice-box select{
+  flex:1;
+}
+.device.mob .calendar-list-body{
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+.device.mob .calendar-list-copy{
+  min-width:190px;
+}
+
+
+/* Balanced Explore SAFF section */
+.explore-split{
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);
+  gap:28px;
+  align-items:start;
+}
+.explore-card-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.explore-links-panel{
+  border-left:1px solid var(--line);
+  padding-left:24px;
+}
+.explore-links-panel h3{
+  margin:0 0 10px;
+  font-size:16px;
+  font-weight:800;
+}
+.explore-link-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+  font-size:13px;
+}
+.device.mob .explore-split{
+  grid-template-columns:1fr;
+}
+.device.mob .explore-card-grid{
+  grid-template-columns:1fr;
+}
+.device.mob .explore-links-panel{
+  border-left:0;
+  border-top:1px solid var(--line);
+  padding-left:0;
+  padding-top:18px;
+}
+
+
+/* Competition overview as editorial text */
+.competition-overview-text{
+  max-width:900px;
+}
+.competition-overview-text p{
+  margin:10px 0 0;
+  color:#5f6368;
+  font-size:14px;
+  line-height:1.75;
+}
+.competition-overview-text p.lead{
+  color:#2f3438;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.6;
+}
+
+
+/* ===== Arabic true RTL layout ===== */
+html, body{
+  direction:rtl !important;
+  text-align:right !important;
+}
+body{
+  font-family:Tahoma,Arial,"Segoe UI",sans-serif !important;
+}
+.chrome-row,
+.chips,
+.device-bar,
+.util .wrap,
+.nav .wrap,
+.menu,
+.nav-right,
+.crumb .wrap,
+.tabs .wrap,
+.ft-top,
+.ft-bottom,
+.filterbar,
+.selector,
+.calendar-choice-row,
+.calendar-list-body{
+  direction:rtl !important;
+}
+.brand{
+  padding-right:0 !important;
+  padding-left:12px !important;
+  border-right:0 !important;
+  border-left:1px solid #333 !important;
+}
+.crumbtxt{
+  margin-left:0 !important;
+  margin-right:auto !important;
+}
+.sec-tag{
+  right:auto !important;
+  left:0 !important;
+}
+.hero-cap{
+  left:auto !important;
+  right:40px !important;
+  text-align:right !important;
+}
+.device.mob .hero-cap{
+  left:16px !important;
+  right:16px !important;
+}
+.hero-nav{
+  right:auto !important;
+  left:24px !important;
+  flex-direction:row-reverse;
+}
+.lnk::after{
+  content:" <" !important;
+}
+.card,
+.card .body,
+.intro,
+.fields,
+.ft,
+.ft li,
+.sectitle,
+.secsub,
+.field,
+.calendar-event-card,
+.calendar-list-copy{
+  text-align:right !important;
+}
+table{
+  direction:rtl !important;
+}
+th, td{
+  text-align:right !important;
+}
+.form{
+  direction:rtl !important;
+}
+.explore-split,
+.explore-card-grid,
+.calendar-timeline{
+  direction:rtl !important;
+}
+.explore-links-panel{
+  border-left:0 !important;
+  border-right:1px solid var(--line) !important;
+  padding-left:0 !important;
+  padding-right:24px !important;
+}
+.device.mob .explore-links-panel{
+  border-right:0 !important;
+  padding-right:0 !important;
+}
+.calendar-line{
+  left:40px;
+  right:40px;
+}
+.dd{
+  direction:rtl !important;
+}
+.dd::after{
+  margin-right:auto;
+}
+.social,
+.logos,
+.tagcloud,
+.pag{
+  direction:rtl !important;
+}
+@media(max-width:800px){
+  .hero-cap{
+    right:16px !important;
+  }
+}
+
+
+/* Service page enhancements */
+.media-accreditation-box{
+  border:1px solid #d8d8d8;
+  background:#f6f6f6;
+  padding:24px;
+}
+.media-accreditation-intro{
+  background:var(--accent);
+  color:#fff;
+  font-size:19px;
+  line-height:1.8;
+  padding:18px 22px;
+  font-weight:700;
+}
+.media-accreditation-form{
+  background:#fff;
+}
+.media-form-row{
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  border-bottom:1px solid #e5e5e5;
+}
+.media-form-row label{
+  padding:13px 18px;
+  background:#f2f2f2;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+}
+.media-form-input{
+  margin:5px;
+  min-height:44px;
+  border:1px solid #999;
+  background:#fff;
+}
+.media-form-textarea{
+  min-height:150px;
+}
+.media-form-actions{
+  padding:18px 0 0;
+}
+.media-accreditation-note{
+  margin-top:14px;
+  font-size:11px;
+  color:#777;
+}
+.device.mob .media-form-row{
+  grid-template-columns:1fr;
+}
+.device.mob .media-form-row label{
+  border-bottom:1px solid #e5e5e5;
+}
+
+.payment-option-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:18px 0 24px;
+}
+.payment-option{
+  border:1px solid var(--line);
+  background:#fff;
+  min-height:104px;
+  padding:14px;
+  cursor:pointer;
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+  font-family:inherit;
+  font-size:13px;
+}
+.payment-option:hover,
+.payment-option.selected{
+  border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.payment-option.selected{
+  background:#f2faf6;
+}
+.payment-option-icon{
+  color:var(--accent);
+  font-size:18px;
+  font-weight:900;
+}
+.payment-dynamic-form{
+  border:1px solid var(--line);
+  background:#fafafa;
+  padding:20px;
+}
+.payment-form-head h3{
+  margin:5px 0 16px;
+}
+.payment-dynamic-fields{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.payment-dynamic-fields .field{
+  margin:0;
+  background:#fff;
+}
+.payment-methods{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+.device.mob .payment-option-grid,
+.device.mob .payment-dynamic-fields{
+  grid-template-columns:1fr;
+}
+
+.external-service-card{
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  border:1px solid var(--line);
+  background:#fff;
+}
+.external-service-copy{
+  padding:30px;
+}
+.external-service-copy p{
+  color:#666;
+  line-height:1.8;
+  font-size:13px;
+}
+.external-service-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+.external-service-image{
+  min-height:240px;
+}
+.device.mob .external-service-card{
+  grid-template-columns:1fr;
+}
+
+.course-card h3,
+.app-directory-card h3{
+  margin:5px 0 12px;
+  font-size:15px;
+}
+.course-meta{
+  display:grid;
+  gap:7px;
+  font-size:11px;
+  color:#777;
+}
+.course-actions{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.app-directory-head{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.app-icon{
+  width:64px;
+  height:64px !important;
+  flex:0 0 64px;
+}
+.app-directory-card p{
+  color:#666;
+  font-size:12px;
+  line-height:1.7;
+}
+.app-store-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+
+</style>
+</head>
+<body>
+  <div class="chrome">
+    <div class="chrome-row">
+      <div class="brand"><span class="dot"></span><span class="txt mono">المخططات الهيكلية للاتحاد · الهيكل المعتمد</span></div>
+      <select class="pagesel mono" id="pagesel"></select>
+      <div class="toggle" id="toggle">
+        <button data-d="desktop" class="on">سطح المكتب 1440px</button>
+        <button data-d="mobile">الجوال 390px</button>
+      </div>
+      <span class="crumbtxt mono" id="crumbtxt"></span>
+    </div>
+    <div class="chips" id="chips"><span class="lbl mono">الإطارات:</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="device" id="device" style="width:1440px">
+      <div class="device-bar">
+        <span class="mono" id="dbtitle"></span>
+        <span class="mono" id="dbsize">1440px</span>
+      </div>
+      <div class="page" id="page"></div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================
+   FA-structured SAFF wireframe kit
+   Navigation and page structures follow the FA benchmark where relevant;
+   the approved SAFF information architecture and page inventory are preserved.
+   ============================================================ */
+
+/* ---------- shared chrome content (mapped from FA) ---------- */
+const UTILITY = ["التذاكر","المتجر","AR | EN","إمكانية الوصول"];
+const MENU = ["عن الاتحاد","التطوير","المنتخبات الوطنية","البطولات","الرزنامة","القواعد واللوائح","المركز الإعلامي","الخدمات"];
+const FOOTER_GROUPS = [{"h": "عن الاتحاد", "items": ["دور الاتحاد", "قيادة الاتحاد", "اللجان", "الوثائق الرسمية"]}, {"h": "المنتخبات الوطنية", "items": ["منتخبات الرجال", "منتخبات السيدات", "منتخبات الصالات", "منتخب كرة القدم الشاطئية"]}, {"h": "البطولات", "items": ["بطولات الرجال", "بطولات السيدات", "بطولات الصالات والشاطئية", "الرزنامة"]}, {"h": "الخدمات", "items": ["الاعتماد الإعلامي", "الدورات التدريبية", "الأسئلة الشائعة", "اتصل بنا"]}];
+const FOOTER_LEGAL = ["اتصل بنا","سياسة الخصوصية","شروط الاستخدام","إعدادات ملفات الارتباط"];
+const SOCIAL = ["f","X","ig","yt"];
+
+/* ---------- low-level builders ---------- */
+const ph = (label,h)=>`<div class="ph" style="height:${h||120}px">${label||"IMAGE"}</div>`;
+const lines = (arr)=>arr.map(c=>`<div class="line ${c}" style="margin-top:7px"></div>`).join("");
+
+function header(active){
+  return `
+  <div class="util"><div class="wrap">
+    <div class="grp">${["SAFF+","ساف فانز"].map(x=>`<a>${x}</a>`).join('<span style="color:#555">|</span>')}</div>
+    <div class="grp">${UTILITY.map(x=>`<a>${x}</a>`).join('<span style="color:#555">|</span>')}</div>
+  </div></div>
+  <div class="nav"><div class="wrap">
+    <div class="logo"><div class="mark">الشعار</div><div><b>SAFF</b><small>كرة القدم السعودية</small></div></div>
+    <div class="menu">${MENU.map(m=>`<a class="${m===active?'active':''}">${m}</a>`).join("")}</div>
+    <div class="nav-right">
+      <div class="searchbox"><span class="ico"></span>بحث</div>
+    </div>
+  </div></div>`;
+}
+function breadcrumb(path){
+  if(!path||!path.length) return "";
+  const parts = path.map((p,i)=> i===path.length-1?`<b>${p}</b>`:`${p} &nbsp;>&nbsp; `).join("");
+  return `<div class="crumb"><div class="wrap">${parts}</div></div>`;
+}
+function tabs(list,active){
+  if(!list||!list.length) return "";
+  return `<div class="tabs"><div class="wrap">${list.map((t,i)=>`<a class="${i===(active||0)?'active':''}">${t}</a>`).join("")}</div></div>`;
+}
+function footer(){
+  return `
+  <footer class="ft"><div class="wrap">
+    <div class="ft-top">
+      <div>
+        <div class="logo" style="margin-bottom:12px"><div class="mark">الشعار</div><div><b style="color:#fff">SAFF</b><small>كرة القدم السعودية</small></div></div>
+        <div style="font-size:12px;color:#7d828b;line-height:1.6;max-width:280px">الاتحاد السعودي لكرة القدم، الجهة المسؤولة عن إدارة كرة القدم في المملكة منذ عام 1956.</div>
+        <div class="social">${SOCIAL.map(s=>`<i>${s}</i>`).join("")}</div>
+      </div>
+      ${FOOTER_GROUPS.map(g=>`<div><h5>${g.h}</h5><ul>${g.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}
+    </div>
+    <div class="ft-bottom">
+      <div class="grp" style="display:flex;gap:14px;flex-wrap:wrap">${FOOTER_LEGAL.map(l=>`<a>${l}</a>`).join("")}</div>
+      <span class="ft-legal">الاتحاد السعودي لكرة القدم 1956–2025. جميع الحقوق محفوظة.</span>
+    </div>
+  </div></footer>`;
+}
+
+/* ---------- section component builders ---------- */
+function section(tag, inner){
+  return `<div class="sec"><span class="sec-tag mono">${tag}</span><div class="sec-in"><div class="wrap">${inner}</div></div></div>`;
+}
+function fullSection(tag, innerHtml){ /* edge to edge, own padding */
+  return `<div class="sec"><span class="sec-tag mono">${tag}</span>${innerHtml}</div>`;
+}
+
+const C = {
+  heroCarousel(s){
+    return fullSection("hero · carousel · full width", `<div class="hero">
+      ${ph(s.img||"HERO IMAGE",360)}
+      <div class="hero-cap"><h2>${s.title||"Hero headline"}</h2><p>${s.desc||"Supporting description text for the lead story."}</p><span class="lnk">Read More</span></div>
+      <div class="hero-nav"><i>&lt;</i><i>&gt;</i></div>
+    </div>`);
+  },
+  hero(s){
+    return fullSection("hero · full width", `<div class="hero">
+      ${ph(s.img||"HERO IMAGE",320)}
+      <div class="hero-cap"><h2>${s.title||"Hero headline"}</h2>${s.desc?`<p>${s.desc}</p>`:""}${s.link?`<span class="lnk">${s.link}</span>`:""}</div>
+    </div>`);
+  },
+  intro(s){
+    return section("intro block · full width", `<div class="intro"><h2 class="sectitle">${s.title}</h2><p class="body">${s.desc||"Two to three sentences of introductory copy describing this section of the SAFF site."}</p></div>`);
+  },
+  newsGrid(s){
+    const cols = s.cols||2;
+    const cards = (s.items||defaultNews(s.count||4)).map(n=>`
+      <div class="card">${ph("NEWS IMAGE",150)}<div class="body">
+        <span class="cat">${n.cat||"News"}</span> <span class="date">${n.date||"12 Jun 2025"}</span>
+        <div class="line l" style="margin-top:8px"></div><div class="line m"></div>
+        <div style="margin-top:10px"><span class="lnk">Read more</span></div>
+      </div></div>`).join("");
+    return section(`news grid · ${cols} column${s.pag?' · pagination':''}`, `
+      ${s.title?`<h2 class="sectitle">${s.title}</h2><p class="secsub">${s.sub||"Latest stories"}</p>`:""}
+      <div class="grid g${cols}">${cards}</div>
+      ${s.pag?pagFrag():""}`);
+  },
+  cardGrid(s){
+    const cols=s.cols||2;
+    const cards=(s.items||["Item one","Item two","Item three","Item four"]).map(t=>`
+      <div class="card"><div class="body">
+        <div style="font-weight:800;font-size:14px;color:#2b2b2b">${t}</div>
+        <div class="line l"></div><div class="line m"></div>
+        <div style="margin-top:12px"><span class="lnk">${s.link||"Find Out More"}</span></div>
+      </div></div>`).join("");
+    const moreCard = s.more ? `
+      <div class="card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;text-align:center">
+        <div class="body" style="width:100%">
+          <div style="font-weight:800;font-size:14px;color:#2b2b2b;margin-bottom:8px">${s.more.text||"تعرّف على المزيد"}</div>
+          <div><span class="lnk">${s.more.link||"اضغط للعرض"}</span></div>
+        </div></div>` : "";
+    return section(`card grid · ${cols} column`, `
+      ${s.title?`<h2 class="sectitle">${s.title}</h2>${s.sub?`<p class="secsub">${s.sub}</p>`:""}`:""}
+      <div class="grid g${cols}">${cards}${moreCard}</div>
+      ${s.btn?`<div style="margin-top:16px"><span class="btnph">${s.btn}</span></div>`:""}`);
+  },
+  card(s){
+    return section("card · two columns", `
+      ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+      <div class="grid g2">
+        <div class="card"><div class="body"><div style="font-weight:800;font-size:14px">${s.cardTitle||s.title}</div><div class="line l"></div><div class="line l"></div><div class="line m"></div><div style="margin-top:12px"><span class="lnk">Find Out More</span></div></div></div>
+        <div class="card">${ph("IMAGE",180)}</div>
+      </div>`);
+  },
+  linkList(s){
+    const cols=s.cols||2;
+    const items=(s.items||["Link one","Link two","Link three","Link four","Link five","Link six"]);
+    return section(`link list · ${cols} column`,`
+      ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+      <div class="grid g${cols}">${items.map(i=>`<div style="padding:12px 0;border-bottom:1px solid #eee;font-size:13px;color:#444;display:flex;justify-content:space-between"><span>${i}</span><span class="lnk"></span></div>`).join("")}</div>`);
+  },
+  ctaBanner(s){
+    return fullSection("cta banner · full width",`<div class="cta"><div class="wrap">
+      <h3>${s.title||"Call to action title"}</h3><p>${s.desc||"A short supporting line that encourages the user to take the next step."}</p>
+      <span class="btnph">${s.btn||"Find Out More"}</span></div></div>`);
+  },
+  offers(s){
+    return section("cta banner · offers · two columns",`
+      <h2 class="sectitle">${s.title||"Exclusive Partner Offers"}</h2>
+      <div class="grid g2">${[1,2].map(()=>`<div class="card"><div class="body" style="display:flex;gap:14px;align-items:center">${ph("LOGO",60).replace('height:60px','height:60px;width:90px')}<div><div style="font-weight:700;font-size:13px">Partner offer title</div><div class="line m"></div><div style="margin-top:8px"><span class="lnk">Save on this offer</span></div></div></div></div>`).join("")}</div>`);
+  },
+  matchModule(s){
+    const cols=s.cols||1;
+    const block=(label)=>`<div class="match">
+      <div class="comp">${label} · King's Cup</div>
+      <div class="teams"><div class="crest"></div><div class="score">${s.score||"2 - 1"}</div><div class="crest"></div></div>
+      <div class="date" style="color:#888">Stadium name · 20 Jun 2025</div>
+      <div style="margin-top:12px"><span class="lnk">Match Report</span></div></div>`;
+    const labels = cols===3?["Last Match","Next Match","Following Match"]:[s.label||"Last Match"];
+    return section(`match module · ${cols} column`,`
+      ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+      <div class="grid g${cols}">${labels.map(block).join("")}</div>`);
+  },
+  mediaGallery(s){
+    const filters=s.filters||["Features","Highlights","Training","Interviews"];
+    return section("media gallery · multiple columns · filter tabs",`
+      <h2 class="sectitle">${s.title||"Latest Videos and Features"}</h2>
+      <div class="filt">${filters.map((f,i)=>`<span class="pill ${i===0?'accent':''}">${f}</span>`).join("")}</div>
+      <div class="grid g3">${[1,2,3].map(()=>`<div class="card">${ph("VIDEO",150)}<div class="body"><div class="line l"></div><div class="date" style="margin-top:6px">04:21 · 12 Jun 2025</div></div></div>`).join("")}</div>`);
+  },
+  productGrid(s){
+    return section("product grid · two columns",`
+      <h2 class="sectitle">${s.title||"New 2026 Kit"}</h2>
+      <div class="grid g2">${[1,2].map(()=>`<div class="card">${ph("PRODUCT",200)}<div class="body"><div style="font-weight:700;font-size:13px">Product name</div><div style="font-weight:800;color:var(--accent);margin:6px 0">SAR 299</div><span class="btnph">Buy Now</span> <span class="lnk" style="margin-left:8px">See More</span></div></div>`).join("")}</div>`);
+  },
+  resultsList(s){
+    const row=(r)=>`<div style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #eee">
+      <span class="pill ${r==='W'?'accent':''}" style="padding:3px 9px;min-width:26px;text-align:center">${r}</span>
+      <span style="font-size:12px;color:#888;width:90px">12 Jun 2025</span>
+      <div class="crest" style="width:26px;height:26px"></div><b style="font-size:13px">2 - 0</b><div class="crest" style="width:26px;height:26px"></div>
+      <span style="font-size:12px;color:#888;flex:1">Stadium name</span><span class="lnk">Match Report</span></div>`;
+    return section("match results list · single column",`
+      <h2 class="sectitle">${s.title||"Last 5 Matches"}</h2>
+      ${["W","W","D","L","W"].map(row).join("")}`);
+  },
+  filterBar(s){
+    return section("filter bar · full width",`
+      <div class="filterbar"><span style="font-size:12px;color:#666">${s.label||"Show me:"}</span>
+      <div class="dd">${s.value||"Everything"}</div><span class="btnph">Go</span></div>`);
+  },
+  searchBar(s){
+    return section("search bar · full width",`
+      ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+      <div class="filterbar"><div class="field" style="flex:1;margin:0">${s.placeholder||"Enter your search term here..."}</div><span class="btnph">Search</span></div>
+      ${s.count?`<p class="secsub" style="margin-top:14px">${s.count}</p>`:""}`);
+  },
+  resultsListPlain(s){
+    return section("results list · single column",`
+      ${[1,2,3,4].map(()=>`<div style="padding:16px 0;border-bottom:1px solid #eee"><div class="lnk" style="font-size:14px">Result title</div><div class="line xl" style="margin-top:8px"></div><div class="line m"></div><div class="date" style="margin-top:6px">saff.com/result-url</div></div>`).join("")}
+      ${pagFrag()}`);
+  },
+  dropdownSel(s){
+    return section("dropdown selector · full width",`
+      <div class="selector"><span style="font-size:12px;font-weight:700">${s.label||"Select Team"}</span><div class="dd" style="min-width:220px">${s.value||"Choose..."}</div></div>`);
+  },
+  newsHighlight(s){
+    return section("news highlight · full width",`
+      <div class="card"><div class="grid g2" style="gap:0">${ph("HIGHLIGHT IMAGE",220)}<div class="body" style="padding:24px"><span class="cat">${s.cat||"Feature"}</span><h2 class="sectitle" style="margin-top:8px">${s.title||"Highlighted story headline"}</h2><div class="line xl"></div><div class="line l"></div><div style="margin-top:14px"><span class="lnk">Read More</span></div></div></div></div>`);
+  },
+  partnerStrip(s){
+    return section("partner logo strip · responsive grid",`
+      <h2 class="sectitle">${s.title||"Partners of SAFF"}</h2>
+      <div class="logos">${Array.from({length:s.count||8}).map(()=>`${ph("PARTNER",78)}`).join("")}</div>`);
+  },
+  quickLinks(s){
+    return section("card grid · quick links · two columns",`
+      <div class="grid g2">${(s.items||["New Support Ticket","Check Ticket Status"]).map(i=>`<div class="card"><div class="body" style="text-align:center;padding:26px"><div style="font-weight:800;font-size:15px;color:var(--accent)">${i}</div></div></div>`).join("")}</div>`);
+  },
+  socialLinks(s){
+    return section("social media links · full width",`
+      ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+      <div class="ft social" style="justify-content:flex-start">${["Facebook","X","Instagram","YouTube"].map(x=>`<span class="pill">${x}</span>`).join("")}</div>`);
+  },
+  form(s){
+    return section("form · two columns",`
+      <div class="form">${ph("BRAND IMAGE",0)}
+      <div class="fields"><h2 class="sectitle">Sign In</h2><p class="secsub">Welcome back</p>
+      <div class="field">Email address</div><div class="field">Password</div>
+      <div style="font-size:11px;color:var(--accent);margin-bottom:14px">Forgot your password?</div>
+      <span class="btnph" style="width:100%;text-align:center">SIGN IN</span>
+      <div style="margin-top:16px;font-size:12px;color:#777">No account? <span class="lnk" style="font-weight:700">Sign Up</span></div>
+      </div></div>`);
+  },
+  errorPage(s){
+    return section("error page · full width",`
+      <div class="error"><div class="big">404</div><h2 class="sectitle" style="margin-top:10px">Page not found</h2>
+      <p class="secsub">The page you are looking for is unavailable. Try the homepage instead.</p>
+      <span class="btnph">Go to Homepage</span></div>`);
+  },
+  textBlock(s){
+    return section("text block · full width",`
+      <div style="text-align:center;padding:40px 0"><p class="secsub">Powered and protected by SAFF partners</p><div class="logos" style="margin-top:18px">${[1,2,3,4].map(()=>ph("LOGO",60)).join("")}</div></div>`);
+  },
+  eventList(s){
+    return section("event card grid · single column · filter bar",`
+      <div class="filt"><span class="dd">By Date</span><span class="dd">Type of event</span></div>
+      ${[1,2,3].map(()=>`<div class="card" style="margin-bottom:14px"><div class="body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><span class="cat">Match</span><div style="font-weight:800;font-size:15px;margin-top:4px">Event title</div><div class="date">20 Jun 2025 · 20:00 · Stadium name</div></div><div><span class="btnph ghost">Find Out More</span> <span class="btnph">Buy Tickets</span></div></div></div>`).join("")}`);
+  },
+  contentGrid(s){
+    return section("card grid · content · multiple columns",`
+      <div class="grid g3">${[1,2,3,4,5,6].map(()=>`<div class="card">${ph("CONTENT",130)}<div class="body"><span class="cat">${s.kind||"Session"}</span><div class="line l" style="margin-top:6px"></div><div class="line m"></div></div></div>`).join("")}</div>`);
+  },
+  tagCloud(s){
+    return section("category filter · tag cloud · multiple columns",`
+      <h2 class="sectitle">${s.title||"Still can't find what you're looking for?"}</h2>
+      <div class="tagcloud">${(s.items||["Sessions","Defending","Attacking","Goalkeeping","Fitness","Youth","Futsal","Coaching","Analysis","Wellbeing"]).map(t=>`<span class="pill">${t}</span>`).join("")}</div>`);
+  }
+};
+
+
+/* ---------- additional approved SAFF wireframe components ---------- */
+C.profileGrid = function(s){
+  const cols=s.cols||3;
+  const items=s.items||["Profile one","Profile two","Profile three"];
+  return section(`profile grid · ${cols} column`,`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>${s.sub?`<p class="secsub">${s.sub}</p>`:""}`:""}
+    <div class="grid g${cols}">${items.map(i=>`<div class="card">${ph("PROFILE",150)}<div class="body"><div style="font-weight:800;font-size:14px">${i}</div><div class="line l"></div><div class="line m"></div><div style="margin-top:10px"><span class="lnk">${s.link||"View Profile"}</span></div></div></div>`).join("")}</div>`);
+};
+
+C.docList = function(s){
+  const items=s.items||["Document one","Document two","Document three"];
+  return section("document list · single column",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>${s.sub?`<p class="secsub">${s.sub}</p>`:""}`:""}
+    ${items.map((i,n)=>`<div style="display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:15px 0;border-bottom:1px solid #e5e5e5">
+      <div><div style="font-size:13px;font-weight:800">${i}</div><div class="date">PDF · Updated 2025 · ${(n+1)*2}.4 MB</div></div>
+      <span class="btnph ghost">Download</span>
+    </div>`).join("")}
+    ${s.btn?`<div style="margin-top:14px"><span class="btnph">${s.btn}</span></div>`:""}`);
+};
+
+C.statsGrid = function(s){
+  const items=s.items||["12 National Teams","30 Competitions","120 Clubs","50 Programmes"];
+  const cols=s.cols||4;
+  return section(`statistics · ${cols} column`,`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    <div class="grid g${cols}">${items.map(i=>{const p=String(i).split("|");return `<div class="card"><div class="body" style="text-align:center;padding:25px"><div style="font-size:25px;font-weight:900;color:var(--accent)">${p[0]}</div><div style="font-size:12px;color:#777;margin-top:6px">${p[1]||"Key figure"}</div></div></div>`}).join("")}</div>`);
+};
+
+C.processSteps = function(s){
+  const items=s.items||["Choose a service","Review requirements","Submit the request","Track progress"];
+  return section("process steps · horizontal",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>${s.sub?`<p class="secsub">${s.sub}</p>`:""}`:""}
+    <div class="grid g${Math.min(items.length,4)}">${items.map((i,n)=>`<div class="card"><div class="body"><div style="font-size:24px;font-weight:900;color:var(--accent)">0${n+1}</div><div style="font-size:13px;font-weight:800;margin-top:8px">${i}</div><div class="line l"></div><div class="line m"></div></div></div>`).join("")}</div>`);
+};
+
+C.faqList = function(s){
+  const items=s.items||["Frequently asked question one","Frequently asked question two","Frequently asked question three"];
+  return section("accordion · single column",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    ${items.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e5e5;padding:15px 0;font-size:13px;font-weight:700"><span>${i}</span><span style="font-size:18px;color:var(--accent)">+</span></div>`).join("")}`);
+};
+
+C.timeline = function(s){
+  const items=s.items||["Milestone one","Milestone two","Milestone three","Milestone four"];
+  return section("timeline · horizontal",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    <div class="grid g4">${items.map((i,n)=>`<div style="border-top:3px solid var(--accent);padding-top:13px"><div class="date">${s.start?Number(s.start)+n*10:1956+n*15}</div><div style="font-size:13px;font-weight:800;margin-top:6px">${i}</div><div class="line l"></div><div class="line m"></div></div>`).join("")}</div>`);
+};
+
+C.dataTable = function(s){
+  const headers=s.headers||["Column one","Column two","Column three","Column four"];
+  const rows=s.rows||[["Item 01","—","—","View"],["Item 02","—","—","View"],["Item 03","—","—","View"]];
+  return section("data table · responsive",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>${s.sub?`<p class="secsub">${s.sub}</p>`:""}`:""}
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr>${headers.map(h=>`<th style="text-align:left;background:#f2f2f2;border:1px solid #ddd;padding:11px">${h}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r=>`<tr>${r.map(c=>`<td style="border:1px solid #ddd;padding:11px">${c}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div>`);
+};
+
+C.standings = function(s){
+  const teams=s.items||["Club 01","Club 02","Club 03","Club 04","Club 05"];
+  return C.dataTable({title:s.title||"Standings",headers:["Pos","Club","P","W","D","L","Pts"],rows:teams.map((t,n)=>[n+1,t,10,7-n,2,1+n,23-n*2])});
+};
+
+C.formModule = function(s){
+  const fields=s.fields||["Full name","Email address","Subject","Message"];
+  return section("form · service page",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>${s.sub?`<p class="secsub">${s.sub}</p>`:""}`:""}
+    <div class="form"><div class="fields">${fields.map(f=>`<div class="field">${f}</div>`).join("")}<span class="btnph">${s.btn||"Submit"}</span></div>${ph("SUPPORT IMAGE",0)}</div>`);
+};
+
+C.jobsList = function(s){
+  const items=s.items||["Role one","Role two","Role three"];
+  return section("jobs list · single column",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    ${items.map(i=>`<div class="card" style="margin-bottom:12px"><div class="body" style="display:flex;justify-content:space-between;align-items:center;gap:16px"><div><div class="cat">Department</div><div style="font-size:14px;font-weight:800;margin-top:5px">${i}</div><div class="date">Riyadh · Full time</div></div><span class="btnph ghost">View Role</span></div></div>`).join("")}`);
+};
+
+C.appGrid = function(s){
+  const items=s.items||["SAFF App","National Teams App","Competitions App"];
+  return section("application grid · three columns",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    <div class="grid g3">${items.map(i=>`<div class="card"><div class="body"><div class="ph" style="height:64px;width:64px;margin-bottom:14px">APP</div><div style="font-size:14px;font-weight:800">${i}</div><div class="line l"></div><div class="line m"></div><div style="display:flex;gap:7px;margin-top:13px"><span class="pill">App Store</span><span class="pill">Google Play</span></div></div></div>`).join("")}</div>`);
+};
+
+C.mapDirectory = function(s){
+  const items=s.items||["Location 01","Location 02","Location 03"];
+  return section("map and directory · two columns",`
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    <div class="grid g2">${ph("MAP",310)}<div>${items.map(i=>`<div class="card" style="margin-bottom:10px"><div class="body"><div style="font-size:13px;font-weight:800">${i}</div><div class="date">City · Facility type</div><div style="margin-top:8px"><span class="lnk">View Details</span></div></div></div>`).join("")}</div></div>`);
+};
+
+
+C.calendarView = function(s){
+  const id = (s.id || "calendar-events").replace(/[^a-zA-Z0-9_-]/g,"");
+  const events = s.items || [
+    {date:"18",month:"JUN",year:"2026",title:"Saudi Arabia vs Uruguay",meta:"National Team · World Cup · Miami"},
+    {date:"21",month:"JUN",year:"2026",title:"Spain vs Saudi Arabia",meta:"National Team · World Cup · Atlanta"},
+    {date:"27",month:"JUN",year:"2026",title:"Cape Verde vs Saudi Arabia",meta:"National Team · World Cup · Houston"},
+    {date:"05",month:"JUL",year:"2026",title:"Competition Draw",meta:"Domestic Competition · Riyadh"}
+  ];
+
+  const timeline = `
+    <div id="${id}-timeline" class="calendar-view-panel">
+      <div class="calendar-timeline-scroll">
+        <div class="calendar-timeline">
+          <div class="calendar-line"></div>
+          ${events.map((e,i)=>`
+            <div class="calendar-time-item">
+              <div class="calendar-date-block">
+                <strong>${e.date}</strong>
+                <span>${e.month}</span>
+                <small>${e.year}</small>
+              </div>
+              <div class="calendar-node"></div>
+              <div class="calendar-event-card">
+                <span class="cat">EVENT ${String(i+1).padStart(2,"0")}</span>
+                <div class="calendar-event-title">${e.title}</div>
+                <div class="date">${e.meta}</div>
+                <div style="margin-top:10px"><span class="lnk">View Event</span></div>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>`;
+
+  const list = `
+    <div id="${id}-list" class="calendar-view-panel" style="display:none">
+      ${events.map(e=>`
+        <div class="card calendar-list-card">
+          <div class="body calendar-list-body">
+            <div class="calendar-date-block calendar-date-list">
+              <strong>${e.date}</strong>
+              <span>${e.month}</span>
+              <small>${e.year}</small>
+            </div>
+            <div class="calendar-list-copy">
+              <div class="cat">EVENT</div>
+              <div class="calendar-event-title">${e.title}</div>
+              <div class="date">${e.meta}</div>
+            </div>
+            <span class="btnph ghost">View Event</span>
+          </div>
+        </div>`).join("")}
+    </div>`;
+
+  return section("event calendar · timeline/list choice",`
+    <div class="calendar-choice-row">
+      <div>
+        <h2 class="sectitle">${s.title||"Events Timeline"}</h2>
+        <p class="secsub">${s.sub||"Browse upcoming events chronologically."}</p>
+      </div>
+      <div class="calendar-choice-box">
+        <label for="${id}-select">View</label>
+        <select id="${id}-select" onchange="switchCalendarView('${id}',this.value)">
+          <option value="timeline" selected>Timeline</option>
+          <option value="list">List</option>
+        </select>
+      </div>
+    </div>
+    ${timeline}
+    ${list}
+  `);
+};
+
+window.switchCalendarView = function(id,view){
+  const timeline = document.getElementById(id+"-timeline");
+  const list = document.getElementById(id+"-list");
+  if(!timeline || !list) return;
+  timeline.style.display = view==="timeline" ? "" : "none";
+  list.style.display = view==="list" ? "" : "none";
+};
+
+
+C.exploreSplit = function(s){
+  const cards = s.cards || ["National Teams","Competitions","Development","Services"];
+  const links = s.links || ["Media Center","Official Documents","Our Partners","Tickets","Careers","Contact Us","Accessibility"];
+
+  return section("explore section · cards plus link list",`
+    <h2 class="sectitle">${s.title||"Explore SAFF"}</h2>
+    <div class="explore-split">
+      <div class="explore-card-grid">
+        ${cards.map(item=>`
+          <div class="card">
+            <div class="body">
+              <div style="font-weight:800;font-size:14px;color:#2b2b2b">${item}</div>
+              <div class="line l"></div>
+              <div class="line m"></div>
+              <div style="margin-top:12px"><span class="lnk">Find Out More</span></div>
+            </div>
+          </div>`).join("")}
+      </div>
+
+      <div class="explore-links-panel">
+        <h3>${s.linksTitle||"Other Links"}</h3>
+        ${links.map(item=>`
+          <div class="explore-link-row">
+            <span>${item}</span>
+            <span class="lnk"></span>
+          </div>`).join("")}
+      </div>
+    </div>
+  `);
+};
+
+
+C.competitionOverview = function(s){
+  const paragraphs = s.paragraphs || [
+    "Competition Name is a national football competition organised by the Saudi Arabian Football Federation.",
+    "This overview introduces the competition’s purpose, format, participating clubs, season schedule, venues and qualification pathway.",
+    "Users can then continue to previous champions, top scorers, participating clubs, standings, fixtures and results."
+  ];
+  return section("competition overview · text",`
+    <div class="competition-overview-text">
+      <h2 class="sectitle">${s.title||"Competition Overview"}</h2>
+      ${paragraphs.map((p,i)=>`<p class="${i===0?'lead':''}">${p}</p>`).join("")}
+    </div>`);
+};
+
+
+/* ---------- components added for requested edits ---------- */
+C.featureRow = function(s){
+  const cta = s.btn ? `<span class="btnph">${s.btn}</span>` : (s.link ? `<span class="lnk">${s.link}</span>` : "");
+  const img = `<div class="card">${ph(s.img||"صورة",180)}</div>`;
+  const txt = `<div>
+      <h2 class="sectitle">${s.title||""}</h2>
+      ${s.desc?`<p class="body" style="font-size:13px;color:#666;line-height:1.7">${s.desc}</p>`:""}
+      ${cta?`<div style="margin-top:14px">${cta}</div>`:""}
+    </div>`;
+  return section("feature row · two columns", `
+    <div class="grid g2" style="align-items:center">${s.flip ? img+txt : txt+img}</div>`);
+};
+
+C.quickAccessBar = function(s){
+  const items = s.items || [];
+  return `<div class="tabs qa"><div class="wrap">${items.map(i=>`<a>${i}</a>`).join("")}</div></div>`;
+};
+
+C.boardIntro = function(s){
+  const cols = s.cols || 2;
+  const cards = (s.items||[]).map(t=>`
+    <div class="card"><div class="body">
+      <div style="font-weight:800;font-size:14px;color:#2b2b2b">${t}</div>
+      <div class="line l"></div><div class="line m"></div>
+    </div></div>`).join("");
+  return section("نبذة المجلس", `
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    <div class="grid g${cols}" style="margin-bottom:16px">${cards}</div>
+    ${s.desc?`<p class="body" style="font-size:13px;color:#555;line-height:1.7">${s.desc}</p>`:""}
+    ${s.link?`<div style="text-align:left;margin-top:14px"><span class="lnk">${s.link}</span></div>`:""}`);
+};
+
+C.twoColDocs = function(s){
+  const col = (c)=>`<div>
+    <h3 style="font-size:15px;font-weight:800;margin:0 0 8px">${c.title||""}</h3>
+    ${(c.items||[]).map(i=>`<div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e5e5e5">
+      <div style="font-size:13px;font-weight:700">${i}</div>
+      <span class="btnph ghost">تحميل</span>
+    </div>`).join("")}
+    ${c.btn?`<div style="margin-top:12px"><span class="btnph">${c.btn}</span></div>`:""}
+  </div>`;
+  return section("وثائق بعمودين", `
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    <div class="grid g2">${(s.columns||[]).map(col).join("")}</div>`);
+};
+
+C.partnerLinks = function(s){
+  const items = s.items || [];
+  return section("partner links · responsive grid", `
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    <div class="grid g3">${items.map(i=>`
+      <div class="card"><div class="body" style="display:flex;align-items:center;gap:14px">
+        ${ph("شعار الشريك",54).replace('height:54px','height:54px;width:90px;flex:0 0 90px')}
+        <div><div style="font-weight:700;font-size:13px">${i}</div>
+        <div style="margin-top:8px"><span class="lnk">زيارة الموقع</span></div></div>
+      </div></div>`).join("")}</div>`);
+};
+
+C.authActions = function(s){
+  return section("auth actions · full width", `
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    ${s.desc?`<p class="body" style="font-size:13px;color:#666;line-height:1.7;max-width:760px">${s.desc}</p>`:""}
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+      <span class="btnph">${s.primary||"تسجيل الدخول"}</span>
+      <span class="btnph ghost">${s.secondary||"طلب جديد"}</span>
+    </div>`);
+};
+
+C.noteLink = function(s){
+  return section("note link · full width", `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #eee;padding-top:14px">
+      <span style="font-size:12px;color:#888">${s.text||""}</span>
+      <span class="lnk">${s.link||"معرفة المزيد"}</span>
+    </div>`);
+};
+
+C.legendGrid = function(s){
+  const items = s.items || ["أسطورة 01","أسطورة 02","أسطورة 03","أسطورة 04","أسطورة 05","أسطورة 06"];
+  const fields = s.fields || ["النوادي","الفترة","أبرز الإنجازات","عدد الأهداف"];
+  const fieldRow = (label)=>`<div style="display:flex;justify-content:space-between;border-top:1px solid #eee;padding:7px 0;font-size:12px"><span style="color:#888">${label}</span><span class="line s" style="width:96px;margin:0"></span></div>`;
+  return section("legend grid · cards", `
+    ${s.title?`<h2 class="sectitle">${s.title}</h2>`:""}
+    <div class="grid g3">${items.map(n=>`
+      <div class="card">${ph("صورة الأسطورة",150)}<div class="body">
+        <div style="font-weight:800;font-size:14px;margin-bottom:4px">${n}</div>
+        ${fields.map(fieldRow).join("")}
+      </div></div>`).join("")}</div>`);
+};
+
+
+/* ---------- service page components ---------- */
+
+C.mediaAccreditationForm = function(s){
+  const fields = s.fields || [
+    {label:"الاسم", type:"text"},
+    {label:"الجهة الإعلامية", type:"text"},
+    {label:"رقم عضوية اتحاد الإعلام الرياضي", type:"text"},
+    {label:"البريد الإلكتروني", type:"email"},
+    {label:"رقم الجوال", type:"text"},
+    {label:"عنوان الرسالة", type:"text"},
+    {label:"الموضوع", type:"textarea"}
+  ];
+  return section("نموذج الاعتماد الإعلامي · كامل العرض",`
+    <div class="media-accreditation-box">
+      <div class="media-accreditation-intro">
+        ${s.intro || "إذا كانت لديك أي أسئلة أو استفسارات متعلقة في الاتحاد السعودي لكرة القدم وأعماله أو المنتخبات الوطنية، يرجى تعبئة النموذج التالي وسنقوم بالرد عليك في أقرب وقت ممكن:"}
+      </div>
+      <div class="media-accreditation-form">
+        ${fields.map(f=>`
+          <div class="media-form-row ${f.type==="textarea"?"media-form-row-textarea":""}">
+            <label>${f.label}</label>
+            ${f.type==="textarea"
+              ? `<div class="media-form-input media-form-textarea"></div>`
+              : `<div class="media-form-input"></div>`}
+          </div>`).join("")}
+        <div class="media-form-actions">
+          <span class="btnph">${s.btn || "إرسال"}</span>
+        </div>
+      </div>
+      <div class="media-accreditation-note">
+        إرسال النموذج لا يُعد موافقة نهائية على الاعتماد الإعلامي، وسيتم التواصل مع مقدم الطلب بعد المراجعة.
+      </div>
+    </div>`);
+};
+
+const PAYMENT_SERVICE_FIELDS = {
+  discipline: {
+    title:"لجنة الانضباط",
+    fields:["رقم القرار","اسم النادي أو مقدم الطلب","رقم الهوية أو السجل","المبلغ المستحق"]
+  },
+  protest: {
+    title:"رسوم الاحتجاج",
+    fields:["رقم المباراة","النادي مقدم الاحتجاج","رقم الطلب","المبلغ المستحق"]
+  },
+  matchincome: {
+    title:"دخل المباريات",
+    fields:["رقم المباراة","النادي أو الجهة","تاريخ المباراة","المبلغ"]
+  },
+  disputes: {
+    title:"رسوم إجراءات غرفة فض المنازعات",
+    fields:["رقم القضية","اسم مقدم الطلب","رقم الهوية أو السجل","المبلغ المستحق"]
+  },
+  agents: {
+    title:"وكلاء اللاعبين",
+    fields:["اسم الوكيل","رقم الهوية أو الترخيص","نوع الخدمة","المبلغ المستحق"]
+  },
+  appeal: {
+    title:"رسوم استئناف على قرار صادر",
+    fields:["رقم القرار","الجهة المستأنفة","رقم الملف","المبلغ المستحق"]
+  },
+  academies: {
+    title:"رسوم تسجيل الأكاديميات والأندية الخاصة",
+    fields:["اسم الأكاديمية أو النادي","رقم الطلب","رقم السجل التجاري","المبلغ المستحق"]
+  },
+  referees: {
+    title:"رسوم استقدام حكام أجانب",
+    fields:["رقم المباراة","اسم النادي","عدد الحكام","المبلغ المستحق"]
+  }
+};
+
+window.selectPaymentService = function(componentId, serviceKey){
+  const data = PAYMENT_SERVICE_FIELDS[serviceKey];
+  const wrap = document.getElementById(componentId+"-form");
+  if(!data || !wrap) return;
+
+  document.querySelectorAll("#"+componentId+" .payment-option").forEach(el=>{
+    el.classList.toggle("selected", el.dataset.key===serviceKey);
+  });
+
+  wrap.innerHTML = `
+    <div class="payment-form-head">
+      <span class="cat">الخدمة المختارة</span>
+      <h3>${data.title}</h3>
+    </div>
+    <div class="payment-dynamic-fields">
+      ${data.fields.map(f=>`<div class="field">${f}</div>`).join("")}
+    </div>
+    <div class="payment-methods">
+      <span class="pill accent">مدى</span>
+      <span class="pill">Visa / Mastercard</span>
+      <span class="pill">Apple Pay</span>
+    </div>
+    <div style="margin-top:16px"><span class="btnph">متابعة إلى السداد</span></div>`;
+};
+
+C.paymentServiceSelector = function(s){
+  const id = (s.id || "payment-services").replace(/[^a-zA-Z0-9_-]/g,"");
+  const options = [
+    ["discipline","لجنة الانضباط"],
+    ["protest","رسوم الاحتجاج"],
+    ["matchincome","دخل المباريات"],
+    ["disputes","رسوم إجراءات غرفة فض المنازعات"],
+    ["agents","وكلاء اللاعبين"],
+    ["appeal","رسوم استئناف على قرار صادر"],
+    ["academies","رسوم تسجيل الأكاديميات والأندية الخاصة"],
+    ["referees","رسوم استقدام حكام أجانب"]
+  ];
+
+  return section("بوابة السداد · اختيار الخدمة ونموذج متغير",`
+    <div id="${id}">
+      <h2 class="sectitle">${s.title || "اختر نوع السداد"}</h2>
+      <p class="secsub">${s.sub || "اختر الخدمة المطلوبة، وسيظهر النموذج المرتبط بها تلقائيًا."}</p>
+
+      <div class="payment-option-grid">
+        ${options.map(([key,label],i)=>`
+          <button type="button"
+                  class="payment-option ${i===0?"selected":""}"
+                  data-key="${key}"
+                  onclick="selectPaymentService('${id}','${key}')">
+            <span class="payment-option-icon">${String(i+1).padStart(2,"0")}</span>
+            <span>${label}</span>
+          </button>`).join("")}
+      </div>
+
+      <div class="payment-dynamic-form" id="${id}-form">
+        <div class="payment-form-head">
+          <span class="cat">الخدمة المختارة</span>
+          <h3>لجنة الانضباط</h3>
+        </div>
+        <div class="payment-dynamic-fields">
+          <div class="field">رقم القرار</div>
+          <div class="field">اسم النادي أو مقدم الطلب</div>
+          <div class="field">رقم الهوية أو السجل</div>
+          <div class="field">المبلغ المستحق</div>
+        </div>
+        <div class="payment-methods">
+          <span class="pill accent">مدى</span>
+          <span class="pill">Visa / Mastercard</span>
+          <span class="pill">Apple Pay</span>
+        </div>
+        <div style="margin-top:16px"><span class="btnph">متابعة إلى السداد</span></div>
+      </div>
+    </div>`);
+};
+
+C.externalServicePage = function(s){
+  return section("خدمة خارجية · بطاقة تحويل",`
+    <div class="external-service-card">
+      <div class="external-service-copy">
+        <span class="cat">${s.eyebrow || "خدمة خارجية"}</span>
+        <h2 class="sectitle">${s.title || ""}</h2>
+        <p>${s.desc || ""}</p>
+        <div class="external-service-actions">
+          <span class="btnph">${s.btn || "الانتقال إلى الموقع"}</span>
+          ${s.secondary ? `<span class="btnph ghost">${s.secondary}</span>` : ""}
+        </div>
+      </div>
+      <div class="ph external-service-image">${s.image || "صورة الموقع الخارجي"}</div>
+    </div>`);
+};
+
+C.courseCatalogue = function(s){
+  const courses = s.items || [
+    ["رخصة تدريب","مدربون","حضوري ومختلط","مدة محددة","التسجيل مفتوح"],
+    ["دورة التحكيم","حكام","حضوري","مدة محددة","قريبًا"],
+    ["حماية اللاعبين","جميع الفئات","إلكتروني","تعلم ذاتي","متاح الآن"],
+    ["إدارة الأندية","إداريون","إلكتروني","مدة محددة","التسجيل مفتوح"]
+  ];
+  return section("دليل الدورات · بطاقات معلومات",`
+    <h2 class="sectitle">${s.title || "الدورات المتاحة"}</h2>
+    <div class="grid g2">
+      ${courses.map(c=>`
+        <div class="card course-card">
+          <div class="body">
+            <span class="cat">${c[1]}</span>
+            <h3>${c[0]}</h3>
+            <div class="course-meta">
+              <span>طريقة التقديم: ${c[2]}</span>
+              <span>المدة: ${c[3]}</span>
+              <span>الحالة: ${c[4]}</span>
+            </div>
+            <div class="course-actions">
+              <span class="lnk">تفاصيل الدورة</span>
+              <span class="btnph ghost">التسجيل</span>
+            </div>
+          </div>
+        </div>`).join("")}
+    </div>`);
+};
+
+C.appDirectory = function(s){
+  const apps = s.items || [
+    ["تطبيق الاتحاد","للجماهير وأصحاب المصلحة","الأخبار والتنبيهات والمباريات والخدمات"],
+    ["تطبيق المنتخبات","لمتابعي المنتخبات الوطنية","المباريات والقوائم والمحتوى المرئي"],
+    ["تطبيق البطولات","للأندية والجماهير","النتائج والترتيب والجداول"],
+    ["تطبيق الخدمات","للمستفيدين من خدمات الاتحاد","الطلبات والمتابعة والإشعارات"]
+  ];
+  return section("دليل التطبيقات · بطاقات المتاجر",`
+    <h2 class="sectitle">${s.title || "تطبيقات الاتحاد"}</h2>
+    <div class="grid g2">
+      ${apps.map(a=>`
+        <div class="card app-directory-card">
+          <div class="body">
+            <div class="app-directory-head">
+              <div class="ph app-icon">APP</div>
+              <div>
+                <h3>${a[0]}</h3>
+                <span class="date">${a[1]}</span>
+              </div>
+            </div>
+            <p>${a[2]}</p>
+            <div class="app-store-row">
+              <span class="pill">App Store</span>
+              <span class="pill">Google Play</span>
+              <span class="lnk">تفاصيل التطبيق</span>
+            </div>
+          </div>
+        </div>`).join("")}
+    </div>`);
+};
+
+function pagFrag(){return `<div class="pag"><i>&lt;</i><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>&gt;</i></div>`;}
+function defaultNews(n){return Array.from({length:n}).map(()=>({}));}
+
+/* dispatch */
+function buildSection(s){
+  const fn = C[s.type];
+  return fn ? fn(s) : `<div class="sec"><div class="sec-in"><div class="wrap">[unknown: ${s.type}]</div></div></div>`;
+}
+
+/* ============================================================
+   PAGE DEFINITIONS  (FA benchmark mapped to SAFF)
+   ============================================================ */
+const PAGES = [{"sec":"الرئيسية","name":"الصفحة الرئيسية","active":"الأخبار","sections":[{"type":"heroCarousel","title":"الأخضر يحجز مقعده في كأس العالم","desc":"تابع تفاصيل التأهل والخطوات القادمة للمنتخب الوطني."},{"type":"newsGrid","title":"آخر الأخبار","sub":"أخبار من مختلف مجالات كرة القدم السعودية","cols":2,"count":4},{"type":"cardGrid","title":"البطولات","sub":"تابع جميع بطولات الاتحاد","cols":2,"items":["كأس الملك","كأس السوبر السعودي","الدوري الممتاز للسيدات","كأس الشباب السعودي"]},{"type":"exploreSplit","title":"استكشف الاتحاد","cards":["المنتخبات الوطنية","المركز الإعلامي","التطوير","الخدمات"],"linksTitle":"روابط أخرى","links":["الوثائق الرسمية","شركاؤنا","التذاكر","التوظيف","اتصل بنا"]},{"type":"featureRow","title":"برنامج التطوير","desc":"تعرّف على برامج الاتحاد لتطوير كرة القدم في جميع مناطق المملكة.","btn":"استكشف التطوير"},{"type":"featureRow","title":"ساف فانز","flip":true,"desc":"كل ما يخص الجماهير من مزايا ومحتوى وتجارب يوم المباراة.","btn":"انضم الآن"},{"type":"featureRow","title":"المتجر","desc":"تسوّق المنتجات الرسمية لمنتخباتنا الوطنية.","btn":"تسوّق الآن"},{"type":"mediaGallery","title":"فيديوهات وصور","filters":["الكل","فيديوهات","صور","ملخصات"]},{"type":"partnerStrip","title":"الرعاة والشركاء","count":8}]},{"sec":"عن الاتحاد","name":"الصفحة الرئيسية عن الاتحاد","active":"عن الاتحاد","sections":[{"type":"heroCarousel","title":"عن الاتحاد السعودي لكرة القدم"},{"type":"intro","title":"نبذة عن الاتحاد","desc":"الاتحاد السعودي لكرة القدم هو الجهة المسؤولة عن تنظيم كرة القدم في المملكة وإدارة مسابقاتها ومنتخباتها الوطنية، ويعمل على تطوير اللعبة على مختلف المستويات منذ تأسيسه عام 1956."},{"type":"statsGrid","title":"أثر الاتحاد","items":["12|منتخب وطني","25+|بطولة","100+|نادٍ","13|منطقة"]},{"type":"featureRow","title":"دور الاتحاد","link":"اعرف المزيد"},{"type":"featureRow","title":"قيادة الاتحاد","flip":true,"link":"اعرف المزيد"},{"type":"featureRow","title":"اللجان","link":"اعرف المزيد"},{"type":"featureRow","title":"الوثائق الرسمية","flip":true,"link":"اعرف المزيد"},{"type":"featureRow","title":"التاريخ والإنجازات","link":"اعرف المزيد"},{"type":"featureRow","title":"شركاؤنا","flip":true,"link":"اعرف المزيد"},{"type":"newsGrid","title":"أخبار الاتحاد","cols":2,"count":4}],"crumb":["الرئيسية","عن الاتحاد"],"tabs":["دور الاتحاد","القيادة","اللجان","الوثائق","تاريخ","شركاء"]},{"sec":"عن الاتحاد","name":"دور الاتحاد","active":"عن الاتحاد","sections":[{"type":"intro","title":"اختصاصات الاتحاد ومسؤولياته"},{"type":"cardGrid","title":"المسؤوليات الرئيسية","cols":3,"items":["إدارة كرة القدم السعودية","تنظيم البطولات","إدارة المنتخبات الوطنية","تطوير اللعبة","تنظيم الجهات ذات العلاقة","تمثيل كرة القدم السعودية دوليًا"]},{"type":"docList","title":"موارد مفيدة","items":["النظام الأساسي للاتحاد","الخطة الاستراتيجية","التقرير السنوي","إطار الحوكمة"]}],"crumb":["الرئيسية","عن الاتحاد","دور الاتحاد"],"tabs":["نظرة عامة","الرسالة","الرؤية","القيم","المسؤوليات"]},{"sec":"عن الاتحاد","name":"قيادة الاتحاد","active":"عن الاتحاد","sections":[{"type":"boardIntro","title":"مجلس الإدارة","items":["الرئيس","نائب الرئيس"],"cols":2,"desc":"يضم مجلس إدارة الاتحاد الرئيس ونائب الرئيس وعددًا من الأعضاء المسؤولين عن رسم سياسات كرة القدم في المملكة والإشراف على تنفيذها.","link":"اعرف المزيد"},{"type":"featureRow","title":"الأمانة العامة","desc":"الجهاز التنفيذي للاتحاد، ويتولى الأمين العام إدارته والإشراف على الأعمال اليومية.","link":"اعرف المزيد"},{"type":"featureRow","title":"الجمعية العمومية","desc":"تتكوّن الجمعية العمومية من الأندية الأعضاء، وهي صاحبة الصلاحية في اعتماد القرارات الكبرى للاتحاد.","flip":true,"link":"اعرف المزيد"},{"type":"docList","title":"وثائق الحوكمة","items":["لائحة مجلس الإدارة","هيكل الحوكمة","التقرير السنوي"]}],"crumb":["الرئيسية","عن الاتحاد","القيادة"],"tabs":["مجلس الإدارة","الأمانة العامة","الجمعية العمومية"]},{"sec":"عن الاتحاد","name":"اللجان","active":"عن الاتحاد","sections":[{"type":"quickAccessBar","items":["لجنة المسابقات","لجنة الاحتراف وأوضاع اللاعبين","لجنة المسؤولية الاجتماعية والمشاركة الجماهيرية","لجنة الحكام","اللجنة الفنية","لجنة الانضباط والأخلاق","لجنة الاستئناف","غرفة فض المنازعات"]},{"type":"profileGrid","title":"لجان الاتحاد","cols":3,"items":["لجنة المسابقات","لجنة الاحتراف وأوضاع اللاعبين","لجنة المسؤولية الاجتماعية","لجنة الحكام","اللجنة الفنية","لجنة الانضباط والأخلاق","لجنة الاستئناف","غرفة فض المنازعات"]},{"type":"docList","title":"القرارات والتعاميم","items":["أحدث قرارات اللجان","تعميم تنظيمي","محضر اجتماع","دليل الإجراءات"]}],"crumb":["الرئيسية","عن الاتحاد","اللجان"]},{"sec":"عن الاتحاد","name":"الوثائق الرسمية","active":"عن الاتحاد","sections":[{"type":"searchBar","title":"بحث الوثائق الرسمية","placeholder":"ابحث في الوثائق..."},{"type":"filterBar","label":"تصفية حسب:","value":"الفئة · نوع الوثيقة · السنة · اللغة"},{"type":"docList","title":"جميع الوثائق","items":["التعاميم","النماذج","سياسات الحوكمة","التقارير السنوية","الأرشيف"]}],"crumb":["الرئيسية","عن الاتحاد","الوثائق الرسمية"]},{"sec":"عن الاتحاد","name":"التاريخ والإنجازات","active":"عن الاتحاد","sections":[{"type":"statsGrid","title":"أبرز الإنجازات","items":["3|ألقاب كأس آسيا","6|مشاركات في كأس العالم","1956|سنة التأسيس","13|اتحادًا إقليميًا"]},{"type":"timeline","title":"أهم المحطات","items":["تأسيس الاتحاد","أول لقب آسيوي","أول مشاركة في كأس العالم","تطور كرة القدم النسائية","استضافة بطولات كبرى"]},{"type":"mediaGallery","title":"صور وفيديوهات تاريخية","filters":["الكل","الصور","الفيديوهات","حسب البطولة","حسب الحقبة"]}],"crumb":["الرئيسية","عن الاتحاد","التاريخ والإنجازات"]},{"sec":"عن الاتحاد","name":"شركاؤنا","active":"عن الاتحاد","sections":[{"type":"partnerLinks","title":"شركاء الاتحاد السعودي لكرة القدم","items":["الشريك الرئيسي","الشريك التقني","الشريك الرسمي 01","الشريك الرسمي 02","الشريك الرسمي 03","الشريك الرسمي 04","الشريك الرسمي 05","الشريك الرسمي 06"]},{"type":"ctaBanner","title":"كن شريكًا للاتحاد","desc":"تواصل مع ملايين مشجعي كرة القدم السعودية.","btn":"تواصل معنا"}],"crumb":["الرئيسية","عن الاتحاد","شركاؤنا"],"tabs":null},{"sec":"التطوير","name":"الصفحة الرئيسية للتطوير","active":"التطوير","sections":[{"type":"quickAccessBar","items":["سافر","البرامج","مراكز التدريب","الأكاديميات والأندية الخاصة","الدورات التدريبية"]},{"type":"heroCarousel","title":"تطوير كرة القدم في جميع مناطق المملكة"},{"type":"intro","title":"التطوير","desc":"يقود الاتحاد منظومة متكاملة لتطوير كرة القدم في جميع مناطق المملكة، تشمل البرامج ومراكز التدريب والأكاديميات والدورات التدريبية."},{"type":"featureRow","title":"سافر (SAFFIR)","desc":"مركز الأبحاث والمعرفة والابتكار في كرة القدم التابع للاتحاد.","btn":"زيارة موقع SAFFIR"},{"type":"cardGrid","title":"البرامج","cols":3,"link":"تفاصيل البرنامج","items":["ناول","دوري المدارس","دوري الهواة"],"more":{"text":"تعرّف على باقي البرامج","link":"اضغط للعرض"}},{"type":"cardGrid","title":"مراكز التدريب","cols":3,"link":"تفاصيل المركز","items":["الرياض","جدة","الدمام"],"more":{"text":"تعرّف على باقي المراكز","link":"اضغط للعرض"}},{"type":"authActions","title":"الأكاديميات والأندية الخاصة","desc":"سجّل دخولك لمتابعة طلباتك أو ابدأ طلبًا جديدًا للحصول على ترخيص أكاديمية أو نادٍ خاص.","primary":"تسجيل الدخول","secondary":"طلب جديد"},{"type":"statsGrid","title":"أثر برامج التطوير","items":["17|مركزًا إقليميًا","1000+|لاعب مدعوم","500+|مدرب مؤهل","13|منطقة"]},{"type":"newsGrid","title":"أخبار التطوير","cols":2,"count":4}],"crumb":["الرئيسية","التطوير"]},{"sec":"التطوير","name":"SAFFIR","active":"التطوير","sections":[{"type":"intro","title":"سافر (SAFFIR)","desc":"سافر (SAFFIR) هو مركز الأبحاث والمعرفة والابتكار في كرة القدم التابع للاتحاد السعودي لكرة القدم، ويُعنى بالدراسات والتحليلات التي تدعم تطوير اللعبة على مختلف المستويات."},{"type":"noteLink","text":"للاطلاع على جميع أبحاث ومبادرات سافر","link":"اضغط للذهاب إلى موقع SAFFIR"}],"crumb":["الرئيسية","التطوير","SAFFIR"],"tabs":null},{"sec":"التطوير","name":"برامج الاتحاد","active":"التطوير","sections":[{"type":"cardGrid","title":"البرامج","cols":3,"items":["ناول","دوري المدارس","دوري الهواة","المراكز الإقليمية للنخبة","صقور المستقبل","برنامج لاعبي النخبة","المركز الوطني للتدريب","برنامج تمكين المسابقات","أكاديميات الأندية"]},{"type":"statsGrid","title":"أثر البرامج","items":["9|برامج","13|منطقة","1000+|مشارك","50+|موقع"]}],"crumb":["الرئيسية","التطوير","برامج الاتحاد"]},{"sec":"التطوير","name":"مراكز التدريب","active":"التطوير","sections":[{"type":"mapDirectory","title":"مراكز التدريب","items":["مركز تدريب الرياض","مركز تدريب جدة","مركز تدريب الدمام"]},{"type":"processSteps","title":"طريقة التسجيل","items":["اختر المركز","عبّئ الاستمارة","أرفق المستندات","استلام التأكيد"]},{"type":"docList","title":"الاستمارات","items":["استمارة التسجيل","نموذج الموافقة","قائمة المستندات المطلوبة"]}],"crumb":["الرئيسية","التطوير","مراكز التدريب"]},{"sec":"التطوير","name":"الأكاديميات والأندية الخاصة","active":"التطوير","sections":[{"type":"authActions","title":"الأكاديميات والأندية الخاصة","desc":"سجّل دخولك لمتابعة طلباتك أو ابدأ طلبًا جديدًا للحصول على ترخيص أكاديمية أو نادٍ خاص.","primary":"تسجيل الدخول","secondary":"طلب جديد"},{"type":"docList","title":"الملفات والاشتراطات","items":["متطلبات الترخيص","المعايير الفنية","دليل حماية اللاعبين","نموذج خطة المشاركة","الاشتراطات العامة"]}],"crumb":["الرئيسية","التطوير","الأكاديميات والأندية الخاصة"]},{"sec":"المنتخبات الوطنية","name":"الصفحة الرئيسية للمنتخبات الوطنية","active":"المنتخبات الوطنية","sections":[{"type":"quickAccessBar","items":["منتخبات الرجال","منتخبات السيدات","منتخبات الصالات","منتخب كرة القدم الشاطئية","المنتخب الإلكتروني","الأساطير"]},{"type":"hero","title":"المنتخبات الوطنية السعودية","desc":"نبذة عن المنتخبات الوطنية السعودية: أخبارها ومبارياتها ونتائجها وقوائمها عبر مختلف الفئات."},{"type":"cardGrid","title":"استكشف المنتخبات","cols":3,"items":["منتخبات الرجال","منتخبات السيدات","منتخبات الصالات","منتخب كرة القدم الشاطئية","المنتخب الإلكتروني","الأساطير"]},{"type":"newsGrid","title":"أخبار المنتخبات الوطنية","cols":2,"count":4}],"crumb":["الرئيسية","المنتخبات الوطنية"],"tabs":null},{"sec":"المنتخبات الوطنية","name":"منتخبات الرجال","active":"المنتخبات الوطنية","sections":[{"type":"cardGrid","title":"منتخبات الرجال","cols":3,"items":["المنتخب الأول","المنتخب تحت 23 عامًا","المنتخب تحت 21 عامًا","المنتخب تحت 20 عامًا","المنتخب تحت 19 عامًا","المنتخب تحت 18 عامًا","المنتخب تحت 17 عامًا","المنتخب تحت 16 عامًا","المنتخب تحت 15 عامًا","المنتخب تحت 14 عامًا"]},{"type":"newsGrid","title":"أخبار منتخبات الرجال","cols":2,"count":4},{"type":"mediaGallery","title":"فيديوهات وصور"}],"crumb":["الرئيسية","المنتخبات الوطنية","منتخبات الرجال"]},{"sec":"المنتخبات الوطنية","name":"منتخبات السيدات","active":"المنتخبات الوطنية","sections":[{"type":"cardGrid","title":"منتخبات السيدات","cols":2,"items":["المنتخب الوطني للسيدات","منتخب السيدات تحت 20 عامًا","منتخب السيدات تحت 17 عامًا","منتخب الفتيات تحت 15 عامًا"]},{"type":"newsGrid","title":"أخبار منتخبات السيدات","cols":2,"count":4},{"type":"mediaGallery","title":"الفيديوهات والملخصات"}],"crumb":["الرئيسية","المنتخبات الوطنية","منتخبات السيدات"]},{"sec":"المنتخبات الوطنية","name":"منتخبات الصالات","active":"المنتخبات الوطنية","sections":[{"type":"cardGrid","title":"منتخبات الصالات","cols":2,"items":["منتخب الصالات","منتخب الصالات تحت 20 عامًا","منتخب الصالات تحت 17 عامًا","منتخب السيدات لكرة قدم الصالات"]},{"type":"newsGrid","title":"أخبار الصالات","cols":2,"count":4},{"type":"mediaGallery","title":"فيديوهات الصالات"}],"crumb":["الرئيسية","المنتخبات الوطنية","منتخبات الصالات"]},{"sec":"المنتخبات الوطنية","name":"منتخب كرة القدم الشاطئية","active":"المنتخبات الوطنية","sections":[{"type":"profileGrid","title":"قائمة آخر استدعاء","cols":3,"items":["حارس مرمى","مدافع","مدافع","لاعب وسط","لاعب وسط","مهاجم"]},{"type":"profileGrid","title":"الجهاز الفني","cols":3,"items":["المدرب الرئيسي","المدرب المساعد","مدرب الحراس"]},{"type":"dataTable","title":"جميع المشاركات","headers":["البطولة","الموسم","النتيجة"],"rows":[["—","—","—"],["—","—","—"],["—","—","—"]]},{"type":"timeline","title":"إنجازات تاريخية","items":["أول مشاركة","أول لقب","إنجاز بارز","محطة فارقة"]},{"type":"newsGrid","title":"أخبار المنتخب","cols":2,"count":4},{"type":"mediaGallery","title":"فيديوهات وصور"}],"crumb":["الرئيسية","المنتخبات الوطنية","منتخب كرة القدم الشاطئية"]},{"sec":"المنتخبات الوطنية","name":"المنتخب الإلكتروني","active":"المنتخبات الوطنية","sections":[{"type":"matchModule","title":"معلومات المباريات","cols":3},{"type":"profileGrid","title":"قائمة آخر استدعاء","cols":3,"items":["حارس مرمى","مدافع","مدافع","لاعب وسط","لاعب وسط","مهاجم"]},{"type":"profileGrid","title":"الجهاز الفني","cols":3,"items":["المدرب الرئيسي","المدرب المساعد","مدرب الحراس"]},{"type":"dataTable","title":"جميع المشاركات","headers":["البطولة","الموسم","النتيجة"],"rows":[["—","—","—"],["—","—","—"],["—","—","—"]]},{"type":"timeline","title":"إنجازات تاريخية","items":["أول مشاركة","أول لقب","إنجاز بارز","محطة فارقة"]},{"type":"newsGrid","title":"أخبار المنتخب","cols":2,"count":4},{"type":"mediaGallery","title":"فيديوهات وصور"}],"crumb":["الرئيسية","المنتخبات الوطنية","المنتخب الإلكتروني"]},{"sec":"المنتخبات الوطنية","name":"الأساطير","active":"المنتخبات الوطنية","sections":[{"type":"searchBar","title":"ابحث عن أسطورة","placeholder":"اكتب اسم اللاعب..."},{"type":"legendGrid","title":"الأساطير","items":["أسطورة 01","أسطورة 02","أسطورة 03","أسطورة 04","أسطورة 05","أسطورة 06"],"fields":["النوادي","الفترة","أبرز الإنجازات","عدد الأهداف"]},{"type":"dataTable","title":"أصحاب الأرقام القياسية","headers":["الرقم القياسي","اللاعب","القيمة","الفترة"],"rows":[["الأكثر مشاركة","اسم اللاعب","—","—"],["الهداف التاريخي","اسم اللاعب","—","—"],["الأكثر حملًا لشارة القيادة","اسم اللاعب","—","—"]]},{"type":"mediaGallery","title":"صور وفيديوهات أرشيفية","filters":["الكل","الصور","الفيديوهات","حسب الحقبة"]}],"crumb":["الرئيسية","المنتخبات الوطنية","الأساطير"]},{"sec":"المنتخبات الوطنية","name":"قالب صفحة المنتخب","active":"المنتخبات الوطنية","sections":[{"type":"matchModule","title":"معلومات المباريات","cols":3},{"type":"profileGrid","title":"قائمة آخر استدعاء","cols":3,"items":["حارس مرمى","مدافع","مدافع","لاعب وسط","لاعب وسط","مهاجم"]},{"type":"profileGrid","title":"الجهاز الفني","cols":3,"items":["المدرب الرئيسي","المدرب المساعد","مدرب الحراس"]},{"type":"dataTable","title":"جميع المشاركات","headers":["البطولة","الموسم","النتيجة"],"rows":[["—","—","—"],["—","—","—"],["—","—","—"]]},{"type":"timeline","title":"إنجازات تاريخية","items":["أول مشاركة","أول لقب","إنجاز بارز","محطة فارقة"]},{"type":"newsGrid","title":"أخبار المنتخب","cols":2,"count":4},{"type":"mediaGallery","title":"فيديوهات وصور"}],"crumb":["الرئيسية","المنتخبات الوطنية","اسم المنتخب"]},{"sec":"البطولات","name":"الصفحة الرئيسية للبطولات","active":"البطولات","sections":[{"type":"heroCarousel","title":"بطولات كرة القدم السعودية"},{"type":"cardGrid","title":"مسابقات الرجال","cols":3,"items":["كأس الملك","دوري الدرجة الأولى","مسابقات الفئات السنية"],"btn":"معرفة المزيد"},{"type":"cardGrid","title":"مسابقات السيدات","cols":3,"items":["كأس السيدات","دوري الدرجة الأولى للسيدات","مسابقات الفئات السنية"],"btn":"معرفة المزيد"},{"type":"cardGrid","title":"مسابقات الصالات والشاطئية","cols":3,"items":["كأس الصالات والشاطئية","دوري الدرجة الأولى للصالات","دوري الدرجة الأولى للشاطئية"],"btn":"معرفة المزيد"},{"type":"matchModule","title":"المباريات القادمة","cols":3},{"type":"newsGrid","title":"أخبار البطولات","cols":2,"count":4}],"crumb":["الرئيسية","البطولات"],"tabs":["الرجال","السيدات","الفئات السنية","الصالات","كرة القدم الشاطئية"]},{"sec":"البطولات","name":"بطولات الرجال","active":"البطولات","sections":[{"type":"cardGrid","title":"البطولات","cols":3,"items":["كأس الملك","كأس السوبر السعودي","دوري روشن السعودي","دوري الدرجة الأولى السعودي","دوري الدرجة الثانية","دوري الدرجة الثالثة السعودي","دوري الدرجة الرابعة السعودي","فئات الشباب","بطولة المملكة الإلكترونية"]},{"type":"newsGrid","title":"أخبار البطولات","cols":2,"count":4}],"crumb":["الرئيسية","البطولات","بطولات الرجال"]},{"sec":"البطولات","name":"بطولات السيدات","active":"البطولات","sections":[{"type":"cardGrid","title":"البطولات","cols":3,"items":["الدوري الممتاز للسيدات","كأس الاتحاد للسيدات","كأس السوبر السعودي للسيدات","كأس التحدي الممتاز للسيدات","دوري الدرجة الأولى للسيدات","دوري الدرجة الثانية للسيدات","فئات السيدات السنية"]},{"type":"newsGrid","title":"أخبار بطولات السيدات","cols":2,"count":4}],"crumb":["الرئيسية","البطولات","بطولات السيدات"]},{"sec":"البطولات","name":"بطولات الصالات والشاطئية","active":"البطولات","sections":[{"type":"cardGrid","title":"البطولات","cols":3,"items":["بطولة السيدات لكرة قدم الصالات","الدوري السعودي لكرة قدم الصالات","كأس الاتحاد لكرة قدم الصالات","كأس السوبر السعودي لكرة قدم الصالات","دوري الدرجة الأولى لكرة قدم الصالات","دوري الصالات تحت 20 عامًا","الدوري الممتاز لكرة القدم الشاطئية","دوري الدرجة الأولى لكرة القدم الشاطئية"]},{"type":"newsGrid","title":"أخبار الصالات والشاطئية","cols":2,"count":4}],"crumb":["الرئيسية","البطولات","بطولات الصالات والشاطئية"]},{"sec":"البطولات","name":"قالب صفحة البطولة","active":"البطولات","sections":[{"type":"competitionOverview","title":"نظرة عامة على البطولة","paragraphs":["اسم البطولة هو مسابقة وطنية لكرة القدم ينظمها الاتحاد السعودي لكرة القدم.","تجمع البطولة الأندية المشاركة طوال الموسم وفق نظام وجدول ومسار تأهل محدد. يقدم هذا القسم تعريفًا واضحًا بالبطولة وأهدافها وتاريخها ودورها في كرة القدم السعودية.","يمكن الاطلاع على المزيد من المعلومات من خلال أقسام الأبطال السابقين والهدافين والأندية المشاركة والترتيب والمباريات والنتائج."]},{"type":"matchModule","title":"المباريات القادمة","cols":3},{"type":"standings","title":"الترتيب","items":["النادي 01","النادي 02","النادي 03","النادي 04","النادي 05"]},{"type":"calendarView","id":"competition-matches-calendar","title":"روزنامة مباريات البطولة","sub":"جدول مباريات البطولة عبر الجولات.","items":[{"date":"12","month":"AUG","year":"2026","title":"النادي 01 ضد النادي 02","meta":"الجولة 1 · الملعب"},{"date":"15","month":"AUG","year":"2026","title":"النادي 03 ضد النادي 04","meta":"الجولة 1 · الملعب"},{"date":"19","month":"AUG","year":"2026","title":"النادي 05 ضد النادي 06","meta":"الجولة 2 · الملعب"},{"date":"22","month":"AUG","year":"2026","title":"النادي 07 ضد النادي 08","meta":"الجولة 2 · الملعب"}]},{"type":"dataTable","title":"الهدافون","headers":["الترتيب","اللاعب","النادي","الأهداف"],"rows":[["1","اللاعب","النادي","12"],["2","اللاعب","النادي","10"],["3","اللاعب","النادي","9"]]},{"type":"dataTable","title":"الأبطال السابقون","headers":["الموسم","البطل","الوصيف","النهائي"],"rows":[["2025/26","النادي","النادي","2–1"],["2024/25","النادي","النادي","1–0"],["2023/24","النادي","النادي","3–2"]]},{"type":"cardGrid","title":"الأندية المشاركة","cols":4,"items":["النادي 01","النادي 02","النادي 03","النادي 04","النادي 05","النادي 06","النادي 07","النادي 08"]},{"type":"docList","title":"لوائح البطولة","items":["لوائح البطولة","تعميم الموسم","دليل الأندية","سياسة البث"]},{"type":"newsGrid","title":"أخبار البطولات","cols":2,"count":4},{"type":"mediaGallery","title":"فيديوهات البطولة"}],"crumb":["الرئيسية","البطولات","اسم البطولة"]},{"sec":"الرزنامة","name":"الصفحة الرئيسية للرزنامة","active":"الرزنامة","sections":[{"type":"filterBar","label":"تصفية الأحداث:","value":"التاريخ · المنتخب · البطولة · نوع الحدث"},{"type":"calendarView","id":"calendar-landing-events","title":"الخط الزمني للأحداث","sub":"التبديل بين العرض الزمني والقائمة التقليدية.","items":[{"date":"18","month":"JUN","year":"2026","title":"السعودية ضد أوروغواي","meta":"المنتخب الوطني · كأس العالم · ميامي"},{"date":"21","month":"JUN","year":"2026","title":"إسبانيا ضد السعودية","meta":"المنتخب الوطني · كأس العالم · أتلانتا"},{"date":"27","month":"JUN","year":"2026","title":"الرأس الأخضر ضد السعودية","meta":"المنتخب الوطني · كأس العالم · هيوستن"},{"date":"05","month":"JUL","year":"2026","title":"قرعة البطولة","meta":"بطولة محلية · الرياض"}]},{"type":"ctaBanner","title":"لا تفوّت أي حدث","desc":"صدّر رزنامة الاتحاد أو اشترك بها.","btn":"اشترك"}],"crumb":["الرئيسية","الرزنامة"]},{"sec":"القواعد واللوائح","name":"الصفحة الرئيسية للقواعد واللوائح","active":"القواعد واللوائح","sections":[{"type":"heroCarousel","title":"القواعد واللوائح"},{"type":"cardGrid","title":"تصفح حسب الموضوع","cols":3,"items":["قوانين اللعبة","الانضباط","حماية اللاعبين","مكافحة المنشطات","السياسات","أوضاع وانتقالات اللاعبين"]},{"type":"cardGrid","title":"تصفح حسب الفئة","cols":3,"items":["اللاعبون","الأندية","المدربون","الحكام","الأكاديميات","الإعلام"]},{"type":"twoColDocs","title":"الوثائق الأكثر استخدامًا","columns":[{"title":"القواعد","items":["قوانين اللعبة","قواعد الاتحاد","قواعد تسجيل اللاعبين"],"btn":"جميع القواعد"},{"title":"اللوائح","items":["لوائح البطولة","لائحة الانضباط والأخلاق","لوائح الاحتراف"],"btn":"جميع اللوائح"}]},{"type":"newsGrid","title":"آخر الأخبار التنظيمية","cols":2,"count":4}],"crumb":["الرئيسية","القواعد واللوائح"]},{"sec":"القواعد واللوائح","name":"القواعد","active":"القواعد واللوائح","sections":[{"type":"searchBar","title":"بحث القواعد","placeholder":"ابحث في القواعد..."},{"type":"filterBar","label":"تصفية حسب:","value":"الفئة · الجهة المستفيدة · الموسم · اللغة"},{"type":"docList","title":"قواعد الموسم الحالي","items":["قوانين اللعبة","قواعد الاتحاد","قواعد تسجيل اللاعبين","قواعد وكلاء كرة القدم"],"btn":"جميع القواعد"}],"crumb":["الرئيسية","القواعد واللوائح","القواعد"]},{"sec":"القواعد واللوائح","name":"اللوائح","active":"القواعد واللوائح","sections":[{"type":"searchBar","title":"بحث اللوائح","placeholder":"ابحث في اللوائح..."},{"type":"filterBar","label":"تصفية حسب:","value":"البطولة · الفئة · الموسم · السنة · اللغة"},{"type":"docList","title":"اللوائح المحدثة مؤخرًا","items":["لوائح البطولة","لائحة الانضباط والأخلاق","لوائح الاحتراف","لائحة أوضاع وانتقالات اللاعبين"],"btn":"جميع اللوائح"}],"crumb":["الرئيسية","القواعد واللوائح","اللوائح"]},{"sec":"المركز الإعلامي","name":"الصفحة الرئيسية للمركز الإعلامي","active":"المركز الإعلامي","sections":[{"type":"heroCarousel","title":"المركز الإعلامي"},{"type":"newsGrid","title":"آخر الأخبار","cols":2,"count":6},{"type":"mediaGallery","title":"الصور والفيديوهات"},{"type":"ctaBanner","title":"الاعتماد الإعلامي","desc":"قدّم طلب اعتماد للمباريات والفعاليات القادمة.","btn":"قدّم الآن"}],"crumb":["الرئيسية","المركز الإعلامي"]},{"sec":"المركز الإعلامي","name":"الأخبار","active":"المركز الإعلامي","sections":[{"type":"filterBar","label":"عرض:","value":"جميع الأخبار · الفئة · المنتخب · البطولة · السنة"},{"type":"newsGrid","title":"آخر الأخبار","cols":2,"count":8,"pag":true},{"type":"ctaBanner","title":"الاشتراك في النشرة البريدية","desc":"استلم أحدث أخبار الاتحاد.","btn":"اشترك"}],"crumb":["الرئيسية","المركز الإعلامي","الأخبار"]},{"sec":"المركز الإعلامي","name":"معرض الوسائط","active":"المركز الإعلامي","sections":[{"type":"filterBar","label":"تصفية الوسائط:","value":"الصور · الفيديوهات · المنتخب · البطولة · الحدث · التاريخ"},{"type":"mediaGallery","title":"جميع الوسائط","filters":["الصور","الفيديوهات","المنتخبات الوطنية","البطولات"]},{"type":"docList","title":"إرشادات استخدام الوسائط","items":["سياسة استخدام الوسائط","إرشادات التصوير","دليل الهوية"]}],"crumb":["الرئيسية","المركز الإعلامي","معرض الوسائط"]},{"sec":"الخدمات","name":"الصفحة الرئيسية للخدمات","active":"الخدمات","sections":[{"type":"hero","title":"الخدمات"},{"type":"cardGrid","title":"الخدمات","cols":3,"items":["الاعتماد الإعلامي","بوابة السداد الإلكتروني","الدورات التدريبية","التوظيف","الأسئلة الشائعة","SAFF CARE","تطبيقات الاتحاد","اتصل بنا"]},{"type":"processSteps","title":"كيفية عمل الخدمات","items":["اختر الخدمة","راجع المتطلبات","أكمل الطلب","تابع الحالة"]},{"type":"cardGrid","title":"خيارات الدعم","cols":3,"items":["الأسئلة الشائعة","SAFF CARE","اتصل بنا"]}],"crumb":["الرئيسية","الخدمات"]},{"sec":"الخدمات","name":"الاعتماد الإعلامي","active":"الخدمات","sections":[{"type":"mediaAccreditationForm","intro":"إذا كانت لديك أي أسئلة أو استفسارات متعلقة في الاتحاد السعودي لكرة القدم وأعماله أو المنتخبات الوطنية، يرجى تعبئة النموذج التالي وسنقوم بالرد عليك في أقرب وقت ممكن:","fields":[{"label":"الاسم","type":"text"},{"label":"الجهة الإعلامية","type":"text"},{"label":"رقم عضوية اتحاد الإعلام الرياضي","type":"text"},{"label":"البريد الإلكتروني","type":"email"},{"label":"رقم الجوال","type":"text"},{"label":"عنوان الرسالة","type":"text"},{"label":"الموضوع","type":"textarea"}],"btn":"إرسال"}],"crumb":["الرئيسية","الخدمات","الاعتماد الإعلامي"]},{"sec":"الخدمات","name":"بوابة السداد الإلكتروني","active":"الخدمات","sections":[{"type":"paymentServiceSelector","id":"saff-payment-services","title":"بوابة السداد الإلكتروني","sub":"اختر نوع الخدمة ليظهر نموذج السداد المناسب."},{"type":"faqList","title":"الاسترداد والدعم","items":["كيف أطلب استردادًا؟","ماذا يحدث عند فشل عملية السداد؟","كيف أحصل على نسخة من الإيصال؟","كيف أتواصل مع الدعم؟"]}],"crumb":["الرئيسية","الخدمات","بوابة السداد الإلكتروني"]},{"sec":"الخدمات","name":"الدورات التدريبية","active":"الخدمات","sections":[{"type":"filterBar","label":"ابحث عن دورة:","value":"الفئة · الجمهور · الموقع · طريقة التقديم · التاريخ"},{"type":"cardGrid","title":"مسارات التدريب","cols":3,"items":["تدريب المدربين","تدريب الحكام","حماية اللاعبين","الإدارة الرياضية","تحليل الأداء","إدارة الأندية"]},{"type":"courseCatalogue","title":"الدورات المتاحة","items":[["رخص التدريب","المدربون","حضوري ومختلط","حسب الرخصة","التسجيل مفتوح"],["دورات التحكيم","الحكام","حضوري","حسب البرنامج","قريبًا"],["حماية اللاعبين","جميع الفئات","إلكتروني","تعلم ذاتي","متاح الآن"],["الإدارة الرياضية","الإداريون","إلكتروني وحضوري","حسب الدورة","التسجيل مفتوح"]]},{"type":"processSteps","title":"كيفية التسجيل","items":["اختر الدورة","راجع المتطلبات","أنشئ حسابًا","أكمل السداد","استلم التأكيد"]},{"type":"faqList","title":"أسئلة الدورات الشائعة","items":["من يمكنه التسجيل؟","ما الفرق بين الدورات الحضورية والإلكترونية؟","هل تشمل الدورة شهادة؟","كيف أتابع حالة التسجيل؟"]}],"crumb":["الرئيسية","الخدمات","الدورات التدريبية"]},{"sec":"الخدمات","name":"التوظيف","active":"الخدمات","sections":[{"type":"intro","title":"ابدأ مسيرتك في الاتحاد","desc":"استكشف الفرص الوظيفية في كرة القدم والإدارة والتقنية والتطوير، وتعرّف على فرق العمل ومسار التقديم."},{"type":"searchBar","title":"البحث عن الوظائف","placeholder":"المسمى الوظيفي أو الإدارة أو الموقع..."},{"type":"filterBar","label":"تصفية الوظائف:","value":"الإدارة · الموقع · نوع التوظيف"},{"type":"cardGrid","title":"فرق العمل","cols":3,"items":["عمليات كرة القدم","التطوير والتعليم","التقنية والتحول الرقمي","الشؤون القانونية والحوكمة","التسويق والشراكات","الخدمات المساندة"]},{"type":"jobsList","title":"الوظائف الشاغرة","items":["فرصة وظيفية 01","فرصة وظيفية 02","فرصة وظيفية 03","برنامج تدريب تعاوني"]},{"type":"processSteps","title":"مراحل التوظيف","items":["البحث عن فرصة","التقديم الإلكتروني","التقييم","المقابلة","العرض الوظيفي"]},{"type":"ctaBanner","title":"أنشئ تنبيهًا وظيفيًا","desc":"احصل على إشعار عند نشر وظيفة مناسبة لاهتماماتك.","btn":"إنشاء تنبيه"}],"crumb":["الرئيسية","الخدمات","التوظيف"]},{"sec":"الخدمات","name":"الأسئلة الشائعة","active":"الخدمات","sections":[{"type":"searchBar","title":"كيف يمكننا مساعدتك؟","placeholder":"اكتب سؤالك أو كلمة مفتاحية..."},{"type":"cardGrid","title":"تصفح حسب الموضوع","cols":3,"items":["المنتخبات الوطنية","البطولات والمباريات","التذاكر","الخدمات الإلكترونية","الدورات التدريبية","الإعلام والاعتماد"]},{"type":"faqList","title":"الأسئلة الأكثر شيوعًا","items":["كيف أجد موعد مباراة؟","كيف أقدم على خدمة؟","كيف أتابع حالة الطلب؟","كيف أصل إلى اللوائح والوثائق؟","كيف أتواصل مع الاتحاد؟"]},{"type":"cardGrid","title":"هل ما زلت بحاجة إلى مساعدة؟","cols":2,"items":["اتصل بنا","الدعم الفني"]}],"crumb":["الرئيسية","الخدمات","الأسئلة الشائعة"]},{"sec":"الخدمات","name":"SAFF CARE","active":"الخدمات","sections":[{"type":"intro","title":"SAFF CARE","desc":"منصة خارجية مخصصة لاستقبال الشكاوى والاقتراحات والاستفسارات ومتابعة الطلبات المتعلقة بخدمات الاتحاد السعودي لكرة القدم."},{"type":"noteLink","text":"لتقديم طلب جديد أو متابعة طلب قائم","link":"اضغط للذهاب إلى موقع SAFF CARE"}],"crumb":["الرئيسية","الخدمات","SAFF CARE"]},{"sec":"الخدمات","name":"تطبيقات الاتحاد","active":"الخدمات","sections":[{"type":"appDirectory","title":"تطبيقات الاتحاد","items":[["تطبيق الاتحاد","للجماهير وأصحاب المصلحة","الأخبار والتنبيهات والمباريات والخدمات"],["تطبيق المنتخبات","لمتابعي المنتخبات الوطنية","المباريات والقوائم والمحتوى المرئي"],["تطبيق البطولات","للأندية والجماهير","النتائج والترتيب والجداول"],["تطبيق الخدمات","للمستفيدين من خدمات الاتحاد","الطلبات والمتابعة والإشعارات"]]},{"type":"cardGrid","title":"المزايا الرئيسية","cols":3,"items":["الأخبار والتنبيهات","المباريات والنتائج","التذاكر","المحتوى المرئي","الخدمات","الملف الشخصي"]},{"type":"docList","title":"الدعم والخصوصية","items":["سياسة الخصوصية","شروط الاستخدام","دليل دعم التطبيقات"]}],"crumb":["الرئيسية","الخدمات","تطبيقات الاتحاد"]},{"sec":"الخدمات","name":"اتصل بنا","active":"الخدمات","sections":[{"type":"searchBar","title":"ابحث أولًا في الأسئلة الشائعة","placeholder":"اكتب موضوع الاستفسار..."},{"type":"cardGrid","title":"اختر القسم المناسب","cols":3,"items":["الاستفسارات العامة","الإعلام","المسابقات","الشؤون القانونية","التوظيف","الدعم الفني"]},{"type":"formModule","title":"نموذج التواصل","fields":["الاسم الكامل","البريد الإلكتروني","رقم الجوال","القسم","الموضوع","الرسالة"],"btn":"إرسال"},{"type":"dataTable","title":"قنوات التواصل","headers":["القسم","البريد الإلكتروني","الهاتف","ساعات العمل"],"rows":[["الاستفسارات العامة","info@saff.com.sa","+966 11 8292888","الأحد–الخميس"],["الإعلام","[البريد الإلكتروني]","—","الأحد–الخميس"],["التوظيف","[البريد الإلكتروني]","—","الأحد–الخميس"]]},{"type":"mapDirectory","title":"موقع المكتب","items":["مقر الاتحاد · حي الياسمين · الرياض"]}],"crumb":["الرئيسية","الخدمات","اتصل بنا"]}];
+
+/* strip helper marker sections */
+PAGES.forEach(p=>{ p.sections = p.sections.filter(s=>C[s.type]); });
+
+/* ============================================================
+   render shell
+   ============================================================ */
+function renderPage(p){
+  if(p.bare){
+    const minHeader = `<div class="nav"><div class="wrap" style="justify-content:center">
+        <div class="logo"><div class="mark">الشعار</div><div><b>SAFF</b><small>كرة القدم السعودية</small></div></div>
+      </div></div>`;
+    const minFooter = `<footer class="ft"><div class="wrap" style="padding-top:22px;padding-bottom:22px">
+        <div class="ft-bottom" style="border-top:0;margin-top:0;padding-top:0">
+          <div class="grp" style="display:flex;gap:14px">${["Privacy Policy","Terms of Use","Help"].map(l=>`<a>${l}</a>`).join("")}</div>
+          <span class="ft-legal">Saudi Arabian Football Federation</span>
+        </div></div></footer>`;
+    return minHeader + p.sections.map(buildSection).join("") + minFooter;
+  }
+  return [
+    header(p.active),
+    breadcrumb(p.crumb),
+    tabs(p.tabs,0),
+    p.sections.map(buildSection).join(""),
+    footer()
+  ].join("");
+}
+
+const state = { idx:0, device:"desktop" };
+const elPage = document.getElementById("page");
+const elDevice = document.getElementById("device");
+const elSel = document.getElementById("pagesel");
+const elChips = document.getElementById("chips");
+const elCrumb = document.getElementById("crumbtxt");
+const elTitle = document.getElementById("dbtitle");
+const elSize = document.getElementById("dbsize");
+
+/* page selector */
+PAGES.forEach((p,i)=>{
+  const o=document.createElement("option"); o.value=i; o.textContent=`${p.sec} / ${p.name}`; elSel.appendChild(o);
+});
+elSel.addEventListener("change", e=>{ state.idx=+e.target.value; draw(); });
+
+/* frame chips grouped by section */
+let lastSec=null;
+PAGES.forEach((p,i)=>{
+  if(p.sec!==lastSec){ const s=document.createElement("span"); s.className="chip-sec mono"; s.textContent=p.sec; elChips.appendChild(s); lastSec=p.sec; }
+  const b=document.createElement("button"); b.className="chip"; b.textContent=p.name; b.dataset.i=i;
+  b.onclick=()=>{ state.idx=i; draw(); };
+  elChips.appendChild(b);
+});
+
+/* device toggle */
+document.getElementById("toggle").addEventListener("click", e=>{
+  const d=e.target.closest("button"); if(!d) return;
+  state.device=d.dataset.d; draw();
+});
+
+
+const AR_EXACT = {"Responsive Wireframes for SAFF":"المخططات الهيكلية المتجاوبة لموقع الاتحاد السعودي لكرة القدم","Homepage":"الصفحة الرئيسية","Home":"الرئيسية","Desktop":"سطح المكتب","Mobile":"الجوال","frames:":"الإطارات:","⬜ Desktop 1440px":"⬜ سطح المكتب 1440px","📱 Mobile 390px":"📱 الجوال 390px","Search…":"بحث…","Search SAFF…":"ابحث في موقع الاتحاد…","Your email…":"بريدك الإلكتروني…","Email address…":"البريد الإلكتروني…","Search":"بحث","Filter":"تصفية","Filters":"عوامل التصفية","Sort":"ترتيب","All":"الكل","View All":"عرض الكل","View All →":"عرض الكل ←","Learn More":"اعرف المزيد","Read More":"اقرأ المزيد","Read Story":"اقرأ الخبر","Details →":"التفاصيل ←","Open →":"فتح ←","Next →":"التالي ←","← Prev":"السابق →","Get Started":"ابدأ الآن","Apply Now →":"قدّم الآن ←","Register →":"سجّل ←","Notify Me":"نبّهني","Download":"تنزيل","↓ Download PDF":"تنزيل ملف PDF ↓","Map":"الخريطة","List":"القائمة","🗺 Map":"🗺 الخريطة","☰ List":"☰ القائمة","Previous":"السابق","Next":"التالي","Pagination":"ترقيم الصفحات","SAFF+":"SAFF+","SAFF Fans":"ساف فانز","Login":"تسجيل الدخول","Tickets":"التذاكر","Store":"المتجر","♿ Accessibility":"♿ إمكانية الوصول","Accessibility":"إمكانية الوصول","About SAFF":"عن الاتحاد","Development":"التطوير","National Teams":"المنتخبات الوطنية","Competitions":"البطولات","Calendar":"الرزنامة","Rules & Regulations":"القواعد واللوائح","Media Center":"المركز الإعلامي","Services":"الخدمات","Saudi 2034":"السعودية 2034","Saudi 2034 ":"السعودية 2034 ","Saudi Football":"كرة القدم السعودية","SAFF LOGO":"شعار الاتحاد","Saudi Arabian Football Federation":"الاتحاد السعودي لكرة القدم","Saudi Arabian Football Federation — Governing body for football in Saudi Arabia since 1956.":"الاتحاد السعودي لكرة القدم — الجهة المنظمة لكرة القدم في المملكة منذ عام 1956.","© 2026 SAFF. All rights reserved.":"© 2026 الاتحاد السعودي لكرة القدم. جميع الحقوق محفوظة.","© 2026 Saudi Arabian Football Federation. All rights reserved.":"© 2026 الاتحاد السعودي لكرة القدم. جميع الحقوق محفوظة.","Privacy Policy":"سياسة الخصوصية","Terms of Use":"شروط الاستخدام","Cookie Settings":"إعدادات ملفات الارتباط","📍 Riyadh, Saudi Arabia":"📍 الرياض، المملكة العربية السعودية","✉ info@saff.com.sa":"✉ info@saff.com.sa","📞 +966 11 XXX XXXX":"📞 +966 11 XXX XXXX","About SAFF Landing":"الصفحة الرئيسية لعن الاتحاد","Federation Role":"دور الاتحاد","SAFF Leadership":"قيادة الاتحاد","General Secretary":"الأمين العام","Board of Directors":"مجلس الإدارة","General Assembly":"الجمعية العمومية","Committees":"اللجان","Official Documents":"الوثائق الرسمية","Our Partners":"شركاؤنا","History & Achievements":"التاريخ والإنجازات","Who We Are":"من نحن","Federation Role & Mandate":"دور الاتحاد واختصاصاته","Mission, Vision & Values":"الرسالة والرؤية والقيم","Mission":"الرسالة","Vision":"الرؤية","Values":"القيم","Responsibilities":"المسؤوليات","Core Responsibilities":"المسؤوليات الرئيسية","Football Ecosystem":"منظومة كرة القدم","Strategic Priorities 2025–2034":"الأولويات الاستراتيجية 2025–2034","Key Figures":"أرقام رئيسية","Governance Structure":"هيكل الحوكمة","Organisation Chart":"الهيكل التنظيمي","Organizational Chart":"الهيكل التنظيمي","Leadership Responsibilities":"مسؤوليات القيادة","Governance Documents":"وثائق الحوكمة","Leadership Announcements":"إعلانات القيادة","Leadership News":"أخبار القيادة","Committee Type":"نوع اللجنة","Standing Committees":"اللجان الدائمة","Recent Committee Decisions":"أحدث قرارات اللجان","Official decisions and resolutions":"القرارات الرسمية","Circulars & Committee Documents":"تعاميم ووثائق اللجان","Committee News":"أخبار اللجان","Featured Documents":"الوثائق المميزة","Popular Documents":"الوثائق الأكثر استخدامًا","Archived Documents":"الوثائق المؤرشفة","Document Type":"نوع الوثيقة","Document Category":"فئة الوثيقة","Language":"اللغة","Year":"السنة","Version":"الإصدار","Updated":"آخر تحديث","File Type":"نوع الملف","File Size":"حجم الملف","Partner Tiers":"فئات الشركاء","Principal Partner":"الشريك الرئيسي","Technical Partner":"الشريك التقني","Strategic Partner":"الشريك الاستراتيجي","Official Partner":"الشريك الرسمي","Institutional News":"أخبار الاتحاد","Sponsorship Inquiry":"استفسار عن الرعاية","Timeline":"الخط الزمني","Major Milestones":"أهم المحطات","National Team Achievements":"إنجازات المنتخبات الوطنية","Federation Achievements":"إنجازات الاتحاد","Historic Figures":"شخصيات تاريخية","Trophy Gallery":"معرض البطولات","Archive Footage":"الأرشيف المرئي","Historic matches and memorable moments":"مباريات تاريخية ولحظات لا تُنسى","Football Development":"تطوير كرة القدم","Development Landing":"الصفحة الرئيسية للتطوير","Development Pathway":"مسار التطوير","Featured Programs":"البرامج المميزة","Research Institute":"مركز الأبحاث","SAFFIR — Football Intelligence & Research":"SAFFIR — مركز أبحاث وذكاء كرة القدم","SAFFIR":"SAFFIR","Research Mission":"رسالة الأبحاث","Research Interests":"مجالات البحث","Featured Publication":"المنشور المميز","All Publications":"جميع المنشورات","Active Research Projects":"المشاريع البحثية النشطة","Scholarships & Research Grants":"المنح الدراسية والبحثية","Events & Conferences":"الفعاليات والمؤتمرات","Saudi Football Memory":"ذاكرة كرة القدم السعودية","Collaborate with SAFFIR":"تعاون مع SAFFIR","Contact SAFFIR":"تواصل مع SAFFIR","SAFF Programs":"برامج الاتحاد","Programs":"البرامج","Program":"البرنامج","Age Group":"الفئة العمرية","Audience":"الفئة المستهدفة","Region":"المنطقة","Program Stage":"مرحلة البرنامج","All Programs":"جميع البرامج","Program Impact":"أثر البرامج","Registration Windows":"فترات التسجيل","Program Locations":"مواقع البرامج","Frequently Asked Questions":"الأسئلة الشائعة","Ready to get involved?":"هل أنت مستعد للمشاركة؟","Register your interest":"سجّل اهتمامك","Facilities & Tech. Centers":"المنشآت والمراكز الفنية","Facilities & Technical Centers":"المرافق والمراكز التقنية","Map / List View":"عرض الخريطة / القائمة","Center Type":"نوع المركز","Featured Facility":"المرفق المميز","All Facilities":"جميع المرافق","Facility Capabilities":"إمكانات المنشآت","Technology & Innovation":"التقنية والابتكار","Usage Statistics":"إحصاءات الاستخدام","Book a Facility":"حجز مرفق","Submit Inquiry":"إرسال استفسار","Private Academies & Clubs":"الأكاديميات والأندية الخاصة","Search Academies & Clubs":"ابحث في الأكاديميات والأندية","Licence Status":"حالة الترخيص","License Status":"حالة الترخيص","Age Groups":"الفئات العمرية","Licensed Academies & Clubs":"الأكاديميات والأندية المرخصة","Licensing Requirements":"متطلبات الترخيص","Registration Process":"خطوات التسجيل","Required Documents":"الوثائق المطلوبة","Apply CTA":"زر التقديم","Pass the Ball":"تداول","School Leagues":"دوريات المدارس","Amateur League":"دوري الهواة","Regional Elite Centers":"المراكز الإقليمية للنخبة","Future Falcons":"صقور المستقبل","Elite Players Program":"برنامج لاعبي النخبة","National Training Center":"المركز الوطني للتدريب","Competition Enablement Program":"برنامج تمكين المسابقات","Club Academies":"أكاديميات الأندية","National Teams Landing":"الصفحة الرئيسية للمنتخبات الوطنية","Men’s Teams":"منتخبات الرجال","Men's Teams":"منتخبات الرجال","Women’s Teams":"منتخبات السيدات","Women's Teams":"منتخبات السيدات","Futsal Teams":"منتخبات الصالات","Beach Soccer Team":"منتخب كرة القدم الشاطئية","eNational Team":"المنتخب الإلكتروني","Legends":"الأساطير","Senior National Team":"المنتخب الأول","Women’s National Team":"المنتخب الوطني للسيدات","Futsal National Team":"منتخب الصالات","Men’s Youth Teams":"منتخبات الفئات السنية","Next Match":"المباراة القادمة","Latest Result":"أحدث نتيجة","Upcoming Fixtures":"المباريات القادمة","Recent Results":"النتائج الأخيرة","Squad Announcements":"إعلانات القوائم","Current Squad":"القائمة الحالية","Current Participations":"المشاركات الحالية","Team Participations":"مشاركات المنتخب","Head Coach & Staff":"المدرب والجهاز الفني","Technical Staff":"الجهاز الفني","Achievements":"الإنجازات","Records":"الأرقام القياسية","Team News":"أخبار المنتخب","Related Teams":"منتخبات ذات صلة","Overview":"نظرة عامة","Squad":"القائمة","Fixtures":"المباريات","Results":"النتائج","Staff":"الجهاز الفني","News":"الأخبار","Media":"الإعلام","Gallery":"المعرض","Players":"اللاعبون","Player Profiles":"ملفات اللاعبين","Rankings":"التصنيف","Streams & Videos":"البث والفيديوهات","Record Holders":"أصحاب الأرقام القياسية","Historic Squads":"القوائم التاريخية","Tournament Memories":"ذكريات البطولات","Interviews & Stories":"المقابلات والقصص","Archive Media":"الأرشيف الإعلامي","Men":"الرجال","Women":"السيدات","Youth":"الفئات السنية","Futsal":"الصالات","Beach Soccer":"كرة القدم الشاطئية","eFootball":"كرة القدم الإلكترونية","Competitions Landing":"الصفحة الرئيسية للبطولات","Men’s Competitions":"بطولات الرجال","Men's Competitions":"بطولات الرجال","Women’s Competitions":"بطولات السيدات","Women's Competitions":"بطولات السيدات","Futsal & Beach Competition":"بطولات الصالات والشاطئية","Futsal & Beach Competitions":"بطولات كرة الصالات والشاطئية","King Cup":"كأس الملك","Saudi Super Cup":"كأس السوبر السعودي","Roshn Saudi League":"دوري روشن السعودي","Saudi League 1st Division":"دوري الدرجة الأولى السعودي","Second Division League":"دوري الدرجة الثانية","Saudi League 3rd Division":"دوري الدرجة الثالثة السعودي","Saudi League 4th Division":"دوري الدرجة الرابعة السعودي","Youth Categories":"فئات الشباب","Kingdom eCup":"بطولة المملكة الإلكترونية","Women’s Premier League":"الدوري الممتاز للسيدات","SAFF Women’s Cup":"كأس الاتحاد للسيدات","Saudi Women’s Super Cup":"كأس السوبر السعودي للسيدات","Women’s Premier Challenge Cup":"كأس التحدي للسيدات","Women’s 1st Div. League":"دوري الدرجة الأولى للسيدات","Women’s 2nd Div. League":"دوري الدرجة الثانية للسيدات","Women’s Youth Categories":"فئات السيدات السنية","Women’s Futsal Tournament":"بطولة كرة الصالات للسيدات","Saudi Futsal League":"الدوري السعودي لكرة قدم الصالات","SAFF Futsal Cup":"كأس الاتحاد لكرة قدم الصالات","Saudi Super Futsal Cup":"كأس السوبر السعودي لكرة قدم الصالات","Saudi Futsal League 1st Division":"دوري الدرجة الأولى لكرة قدم الصالات","Saudi Futsal League U-20":"دوري الصالات تحت 20 عامًا","Saudi Beach Soccer Premier League":"الدوري الممتاز لكرة القدم الشاطئية","Beach Soccer 1st Div. League":"دوري الدرجة الأولى لكرة القدم الشاطئية","Featured Competition":"البطولة المميزة","Today’s Matches":"مباريات اليوم","Today's Matches":"مباريات اليوم","Latest Results":"أحدث النتائج","Standings Preview":"معاينة الترتيب","Current Champions":"الأبطال الحاليون","Previous Champions":"الأبطال السابقون","Top Scorers":"الهدافون","Clubs":"الأندية","Standings":"الترتيب","Fixtures & Results":"المباريات والنتائج","Competition Regulations":"لوائح البطولة","Partner Strip":"شريط الشركاء","Knockout Bracket":"مسار الأدوار الإقصائية","Participating Clubs":"الأندية المشاركة","Featured Match":"المباراة المميزة","Key Statistics":"إحصاءات رئيسية","Calendar Landing":"الصفحة الرئيسية للرزنامة","All Events":"جميع الأحداث","FIFA Days":"أيام الفيفا","International Tournaments":"البطولات العالمية","Asian Tournaments":"البطولات القارية","International Events":"أحداث دولية","Local Events":"أحداث محلية","Featured Upcoming Event":"الحدث القادم المميز","Month / Week / List View":"عرض شهري / أسبوعي / قائمة","Month":"الشهر","Week":"الأسبوع","List View":"عرض القائمة","Event Calendar":"رزنامة الأحداث","Upcoming Federation Events":"فعاليات الاتحاد القادمة","Export Calendar":"تصدير الرزنامة","Subscribe to Calendar":"الاشتراك في الرزنامة","Subscribe to Fixtures":"الاشتراك في المباريات","Add to Mobile Calendar":"إضافة إلى رزنامة الجوال","Events Grouped by Date":"الأحداث حسب التاريخ","Annual Timeline":"الخط الزمني السنوي","Upcoming FIFA Windows":"فترات الفيفا القادمة","Teams Involved":"المنتخبات المشاركة","Tournament Schedule":"جدول البطولة","Saudi Participation":"المشاركة السعودية","Conferences, Workshops & Ceremonies":"المؤتمرات وورش العمل والمراسم","Map / List Toggle":"التبديل بين الخريطة والقائمة","Community & Grassroots Events":"فعاليات المجتمع والقاعدة الشعبية","Rules":"القواعد","Regulations":"اللوائح","Rules & Regulations Landing":"الصفحة الرئيسية للقواعد واللوائح","Document Search":"البحث في الوثائق","Recently Updated Documents":"الوثائق المحدثة مؤخرًا","Browse by Stakeholder":"تصفح حسب الفئة","Coaches":"المدربون","Referees":"الحكام","Academies":"الأكاديميات","Latest Circulars":"أحدث التعاميم","Laws of the Game":"قوانين اللعبة","Featured Rules":"القواعد المميزة","Archived Rules":"القواعد المؤرشفة","Recently Updated Regulations":"اللوائح المحدثة مؤخرًا","Related Circulars":"التعاميم ذات الصلة","Archived Regulations":"اللوائح المؤرشفة","Effective Date":"تاريخ السريان","Last Updated":"آخر تحديث","Download Button":"زر التنزيل","Media Center Landing":"الصفحة الرئيسية للمركز الإعلامي","Lead Story":"الخبر الرئيسي","Latest News":"آخر الأخبار","News Categories":"تصنيفات الأخبار","Press Releases":"البيانات الصحفية","Media Gallery":"معرض الوسائط","Featured Video":"الفيديو المميز","Media Contacts":"جهات الاتصال الإعلامية","Featured Story":"الخبر المميز","Most Read":"الأكثر قراءة","Trending":"الأكثر تداولًا","Photos":"الصور","Videos":"الفيديوهات","Lightbox":"عارض الصور","Load More":"تحميل المزيد","Media Usage Guidance":"إرشادات استخدام الوسائط","Newsletter Signup":"الاشتراك في النشرة البريدية","Press Release":"بيان صحفي","NEWS IMAGE":"صورة الخبر","LEAD NEWS / CAMPAIGN IMAGE":"صورة الخبر الرئيسي / الحملة","Services Landing":"الصفحة الرئيسية للخدمات","Popular Services":"الخدمات الأكثر استخدامًا","Search Services":"البحث في الخدمات","How Services Work":"كيفية عمل الخدمات","Support Options":"خيارات الدعم","Media Accreditation":"الاعتماد الإعلامي","Payment Gateway":"بوابة السداد الإلكتروني","Training Courses":"الدورات التدريبية","Careers":"التوظيف","FAQ":"الأسئلة الشائعة","SAFF Care":"SAFF CARE","SAFF Apps":"تطبيقات الاتحاد","Contact Us":"اتصل بنا","Apply for Accreditation":"التقديم على الاعتماد","Current Accreditation Opportunities":"فرص الاعتماد الحالية","Eligibility Requirements":"متطلبات الأهلية","Application Steps":"خطوات التقديم","Required Documents Checklist":"قائمة الوثائق المطلوبة","Terms & Conditions":"الشروط والأحكام","Important Deadlines":"المواعيد المهمة","Application Status":"حالة الطلب","Media Support Contact":"التواصل مع الدعم الإعلامي","Select Service or Payment Type":"اختر الخدمة أو نوع الدفع","Reference Number":"الرقم المرجعي","Payment Summary":"ملخص الدفع","Payment Method":"طريقة الدفع","Confirmation & Receipt":"التأكيد والإيصال","Track Payment Status":"تتبع حالة الدفع","Refund & Support":"الاسترداد والدعم","Course Category":"فئة الدورة","Delivery Type":"طريقة التقديم","Featured Course":"الدورة المميزة","Available Courses":"الدورات المتاحة","Course Calendar":"رزنامة الدورات","Eligibility":"الأهلية","Registration":"التسجيل","Certificates":"الشهادات","Register CTA":"زر التسجيل","Why Work at SAFF":"لماذا تعمل في الاتحاد","Workplace Values & Benefits":"قيم وميزات بيئة العمل","Vacancy Search":"البحث عن الوظائف","Department":"الإدارة","Employment Type":"نوع التوظيف","Job Cards":"بطاقات الوظائف","Internships & Graduate Opportunities":"فرص التدريب وحديثي التخرج","Recruitment Process":"مراحل التوظيف","Employee Stories":"قصص الموظفين","Job Alert":"تنبيه الوظائف","Popular Questions":"الأسئلة الأكثر شيوعًا","Category Cards":"بطاقات التصنيفات","Accordion Questions":"قائمة الأسئلة","Still Need Help?":"هل ما زلت بحاجة إلى مساعدة؟","Submit Request":"إرسال طلب","Complaint":"شكوى","Suggestion":"اقتراح","Inquiry":"استفسار","Technical Support":"الدعم الفني","Request Process":"خطوات الطلب","Track Request":"تتبع الطلب","Expected Response Times":"مدة الاستجابة المتوقعة","Service Standards":"معايير الخدمة","Contact Channels":"قنوات التواصل","Featured App":"التطبيق المميز","Application Cards":"بطاقات التطبيقات","Feature Highlights":"أبرز المزايا","Screenshot Carousel":"عارض لقطات الشاشة","App Store":"متجر App Store","Google Play":"متجر Google Play","Support & Privacy":"الدعم والخصوصية","General Inquiries":"الاستفسارات العامة","Competitions Support":"دعم البطولات","Careers Contact":"التوظيف","Department Routing":"توجيه الاستفسار للإدارة","Contact Form":"نموذج التواصل","Office Address & Working Hours":"عنوان المكتب وساعات العمل","Map Placeholder":"مكان الخريطة","Phone, Email & Fax":"الهاتف والبريد والفاكس","Social Media Links":"روابط التواصل الاجتماعي","Utility Pages":"الصفحات المساندة","Live Matches":"المباريات المباشرة","Latest Videos":"أحدث الفيديوهات","Competition Filters":"تصفية البطولات","Video Categories":"تصنيفات الفيديو","Continue Watching":"متابعة المشاهدة","Fan Campaigns":"حملات الجماهير","Matchday Hub":"مركز يوم المباراة","Membership Benefits":"مزايا العضوية","Competitions & Prizes":"المسابقات والجوائز","Fan Content":"محتوى الجماهير","Newsletter":"النشرة البريدية","Email":"البريد الإلكتروني","Password":"كلمة المرور","Remember Me":"تذكرني","Forgot Password":"نسيت كلمة المرور","Account Help":"مساعدة الحساب","Featured Merchandise":"المنتجات المميزة","Product Categories":"فئات المنتجات","Product Grid":"شبكة المنتجات","Quick View":"عرض سريع","Cart":"السلة","Shipping & Support":"الشحن والدعم","Accessibility Statement":"بيان إمكانية الوصول","Text Size":"حجم النص","High Contrast":"التباين العالي","Color Vision Mode":"وضع عمى الألوان","Text to Speech":"تحويل النص إلى صوت","Keyboard Navigation":"التنقل بلوحة المفاتيح","Accessible Documents":"وثائق ميسرة","Report an Issue":"الإبلاغ عن مشكلة","Search Results":"نتائج البحث","Suggested Searches":"عمليات البحث المقترحة","Result Count":"عدد النتائج","No Results":"لا توجد نتائج","Highlight Matched Text":"تمييز النص المطابق","One home for Saudi football":"منصة واحدة لكرة القدم السعودية","A task-first homepage connecting fans and football stakeholders to teams, matches, competitions, development programs, media and services.":"صفحة رئيسية تركز على احتياجات المستخدم، وتربط الجماهير وأصحاب المصلحة بالمنتخبات والمباريات والبطولات وبرامج التطوير والإعلام والخدمات.","Explore National Teams":"استكشف المنتخبات الوطنية","View Competitions":"عرض البطولات","FIFA World Cup 2026 · Group Stage":"كأس العالم 2026 · دور المجموعات","KSA BADGE":"شعار المنتخب السعودي","Saudi Arabia":"السعودية","Match Center":"مركز المباراة","Team Page":"صفحة المنتخب","Immediate access to fixtures, results and tables across SAFF football.":"وصول مباشر إلى المباريات والنتائج وجداول الترتيب في مسابقات الاتحاد.","Open Full Calendar →":"فتح الرزنامة كاملة ←","Saudi Arabia vs Uruguay":"السعودية ضد أوروغواي","Spain vs Saudi Arabia":"إسبانيا ضد السعودية","Cape Verde vs Saudi Arabia":"الرأس الأخضر ضد السعودية","Saudi Arabia 2–1 Mexico":"السعودية 2–1 المكسيك","Saudi Arabia 1–1 USA":"السعودية 1–1 الولايات المتحدة","Saudi Arabia 3–0 Tajikistan":"السعودية 3–0 طاجيكستان","International Match":"مباراة دولية","World Cup Qualifier":"تصفيات كأس العالم","Latest from SAFF":"أحدث أخبار الاتحاد","Lead stories, official announcements and football updates in one editorial view.":"أهم الأخبار والإعلانات الرسمية ومستجدات كرة القدم في واجهة تحريرية واحدة.","The national team prepares for its next World Cup challenge":"المنتخب الوطني يستعد لتحديه القادم في كأس العالم","Lead story module with match context, official updates and direct access to the team hub.":"وحدة للخبر الرئيسي تتضمن سياق المباراة والتحديثات الرسمية والوصول المباشر إلى صفحة المنتخب.","SAFF announces new football development initiative":"الاتحاد يعلن مبادرة جديدة لتطوير كرة القدم","Competition dates and registration windows confirmed":"اعتماد مواعيد البطولات وفترات التسجيل","Women’s Football":"كرة القدم النسائية","Women’s national team continues preparation program":"المنتخب الوطني للسيدات يواصل برنامجه الإعدادي","Regional training centers welcome the next generation":"مراكز التدريب الإقليمية تستقبل الجيل القادم","Latest update · Read more →":"آخر تحديث · اقرأ المزيد ←","Explore SAFF":"استكشف الاتحاد","Choose your football journey":"اختر رحلتك في كرة القدم","The homepage routes different audiences to the most useful destination without exposing the full sitemap.":"توجه الصفحة الرئيسية مختلف الفئات إلى الوجهة الأكثر فائدة دون عرض كامل خريطة الموقع.","Watch on SAFF+":"شاهد عبر SAFF+","Live, highlights, interviews and behind-the-scenes content.":"بث مباشر وملخصات ومقابلات ومحتوى من خلف الكواليس.","Open SAFF+ →":"فتح SAFF+ ←","FEATURED VIDEO / LIVE STREAM":"فيديو مميز / بث مباشر","Inside the national team camp":"من داخل معسكر المنتخب الوطني","Long-form video, live stream or behind-the-scenes feature.":"فيديو طويل أو بث مباشر أو محتوى من خلف الكواليس.","Match Highlights":"ملخص المباراة","Press Conference":"المؤتمر الصحفي","For fans and the football community":"للجماهير ومجتمع كرة القدم","Clear entry points for matchday, participation, learning and support.":"مسارات واضحة ليوم المباراة والمشاركة والتعلم والدعم.","Find upcoming matches and buy tickets.":"اطّلع على المباريات القادمة واشترِ التذاكر.","Campaigns, community and supporter content.":"حملات ومحتوى مجتمعي وجماهيري.","Coaching, refereeing and administration courses.":"دورات للمدربين والحكام والإداريين.","Submit and track inquiries or support requests.":"أرسل الاستفسارات أو طلبات الدعم وتابعها.","Developing football across Saudi Arabia":"تطوير كرة القدم في جميع مناطق المملكة","A concise federation-impact section balances sporting content with SAFF’s wider role.":"قسم موجز يوضح أثر الاتحاد ويوازن بين المحتوى الرياضي ودوره الأشمل.","Regional Training Centers":"مراكز التدريب الإقليمية","General Assembly Members":"أعضاء الجمعية العمومية","National Team Pathways":"مسارات المنتخبات الوطنية","Federation Founded":"تأسيس الاتحاد","Development Spotlight":"تسليط الضوء على التطوير","From grassroots participation to elite performance":"من المشاركة المجتمعية إلى الأداء النخبوي","Explore Development":"استكشف التطوير","Official Information":"المعلومات الرسمية","Rules, documents and federation services":"القواعد والوثائق وخدمات الاتحاد","Open Services":"فتح الخدمات","Stay connected to Saudi football":"ابقَ على تواصل مع كرة القدم السعودية","Receive official news, match information, competition updates and federation announcements.":"استلم الأخبار الرسمية ومعلومات المباريات ومستجدات البطولات وإعلانات الاتحاد.","Subscribe to Newsletter":"الاشتراك في النشرة البريدية","Explore About SAFF":"استكشف عن الاتحاد","HERO IMAGE":"صورة رئيسية","HERO IMAGE / ILLUSTRATION":"صورة رئيسية / رسم توضيحي","FEDERATION IMAGE":"صورة الاتحاد","FEDERATION OVERVIEW IMAGE":"صورة تعريفية بالاتحاد","PRESIDENT PORTRAIT":"صورة الرئيس","GENERAL SECRETARY PORTRAIT":"صورة الأمين العام","ORGANISATIONAL CHART":"الهيكل التنظيمي","GOVERNANCE / ORG CHART DIAGRAM":"مخطط الحوكمة / الهيكل التنظيمي","FOOTBALL ECOSYSTEM DIAGRAM — FIFA / AFC / SAFF / Leagues / Clubs / Players":"مخطط منظومة كرة القدم — فيفا / الاتحاد الآسيوي / الاتحاد السعودي / الدوريات / الأندية / اللاعبون","DEVELOPMENT PATHWAY DIAGRAM — Grassroots → Youth → Academy → Semi-Pro → Professional → National Team":"مخطط مسار التطوير — القاعدة الشعبية ← الفئات السنية ← الأكاديمية ← شبه محترف ← محترف ← المنتخب الوطني","PROGRAM IMAGE":"صورة البرنامج","SAFFIR IMAGE":"صورة SAFFIR","FACILITY IMAGE":"صورة المرفق","ACADEMY DIRECTORY MAP":"خريطة دليل الأكاديميات","TECHNOLOGY IMAGE":"صورة التقنية","PUBLICATION COVER":"غلاف المنشور","ARCHIVE IMAGE":"صورة الأرشيف","PROGRAM LOCATIONS MAP":"خريطة مواقع البرامج","INTERACTIVE MAP — All SAFF facility locations marked":"خريطة تفاعلية — جميع مواقع مرافق الاتحاد","[CONTENT NEEDED]":"[محتوى مطلوب]","[CONTENT NEEDED":"[محتوى مطلوب","[Board Member Name]":"[اسم عضو مجلس الإدارة]","[Chairperson Name]":"[اسم رئيس اللجنة]","[Lead Researcher]":"[اسم الباحث الرئيسي]","[Club Name]":"[اسم النادي]","[Player Name]":"[اسم اللاعب]","[Legendary Figure]":"[شخصية تاريخية]","[Trophy]":"[كأس]","[Size]":"[الحجم]","[CONTENT NEEDED] — Youth team milestones and tournament results":"[محتوى مطلوب] — محطات وإنجازات منتخب الفئات السنية","SAFF WIREFRAMES":"المخططات الهيكلية للاتحاد","All News →":"جميع الأخبار ←","All Documents →":"جميع الوثائق ←","Full Timeline →":"عرض الخط الزمني كاملًا ←","View Committees":"عرض اللجان","View Publications":"عرض المنشورات","View Center →":"عرض المركز ←","View Program →":"عرض البرنامج ←","View Committee →":"عرض اللجنة ←","Program Details":"تفاصيل البرنامج","More Details →":"المزيد من التفاصيل ←","H.E. Yasser Al-Misehal":"معالي ياسر المسحل","Yasser Al-Misehal":"ياسر المسحل","Ibrahim Al-Kasabi":"إبراهيم القاسم","Majed Abdullah":"ماجد عبدالله","Mohammed Al-Deayea":"محمد الدعيع","Sami Al-Jaber":"سامي الجابر","Al Nassr":"النصر","Al Hilal":"الهلال","Al Ahli":"الأهلي","Al Qadisiyah":"القادسية","Al Ittihad":"الاتحاد","Al Taawoun":"التعاون","Al Ettifaq":"الاتفاق","Abha":"أبها","Al Faisaly":"الفيصلي","Al Diraiyah":"الدرعية","AlUla":"العلا","Al Orobah":"العروبة","Al Jabalin":"الجبلين","Al Raed":"الرائد","Uruguay":"أوروغواي","Spain":"إسبانيا","Cape Verde":"الرأس الأخضر","Mexico":"المكسيك","USA":"الولايات المتحدة","Tajikistan":"طاجيكستان","Argentina":"الأرجنتين","3 min read":"قراءة 3 دقائق","Latest update":"آخر تحديث","Read Full Introduction":"اقرأ التعريف كاملًا","Full Profile":"الملف الكامل","Speeches & Statements":"الكلمات والتصريحات","View Summary":"عرض الملخص","Grant Guidelines →":"إرشادات المنحة ←","Explore Archive →":"استكشف الأرشيف ←","Browse Directory →":"تصفح الدليل ←","Apply Online":"التقديم الإلكتروني","Apply online":"التقديم الإلكتروني","Learn & register":"التعرف والتسجيل","Squads & news":"القوائم والأخبار","Tables & fixtures":"الترتيب والمباريات","Match center":"مركز المباراة","Upcoming matches":"المباريات القادمة","Professional Clubs":"الأندية المحترفة","Registered Players":"اللاعبون المسجلون","Licensed Clubs":"الأندية المرخصة","Key statistics as of 2025":"أهم الإحصاءات حتى عام 2025","Since 2019 · AFC Vice President":"منذ 2019 · نائب رئيس الاتحاد الآسيوي","Board Director":"عضو مجلس الإدارة","Answer text":"نص الإجابة","Brief biography":"نبذة مختصرة","Email / Mobile Number":"البريد الإلكتروني / رقم الجوال","Request Reference":"الرقم المرجعي للطلب","Current Vacancies":"الوظائف الشاغرة","Job Details":"تفاصيل الوظيفة","Apply for this role":"التقديم على الوظيفة","Track Application":"تتبع الطلب","Working Hours":"ساعات العمل","Office Location":"موقع المكتب","Social Media":"وسائل التواصل الاجتماعي","Clear":"مسح","Search Documents":"بحث الوثائق","Search documents":"بحث الوثائق","Search results...":"البحث في النتائج...","Search results":"البحث في النتائج","Apply Filters":"تطبيق","File":"الملف","ABOUT SAFF":"عن الاتحاد","DEVELOPMENT":"التطوير","NATIONAL TEAMS":"المنتخبات الوطنية","Team Detail Template":"قالب صفحة المنتخب","COMPETITIONS":"البطولات","Competition Detail Template":"قالب صفحة البطولة","CALENDAR":"الرزنامة","RULES & REGS":"القواعد واللوائح","MEDIA CENTER":"المركز الإعلامي","NEWS":"الأخبار","SERVICES":"الخدمات","Utility":"الصفحات المساندة","Board":"مجلس الإدارة","Executive Management":"الإدارة التنفيذية","All Partners":"جميع الشركاء","Principal Partners":"الشركاء الرئيسيون","Official Partners":"الشركاء الرسميون","Leagues":"الدوريات","Cups":"الكؤوس","Statistics":"الإحصاءات","Games & Platforms":"الألعاب والمنصات","Tournaments":"البطولات","Streams":"البث","Fixtures and Results":"المباريات والنتائج","Green Falcons book World Cup place":"الأخضر يحجز مقعده في كأس العالم","Catch up on the qualifier and what comes next for the national team.":"تابع تفاصيل التأهل والخطوات القادمة للمنتخب الوطني.","Stories from across Saudi football":"أخبار من مختلف مجالات كرة القدم السعودية","Follow every SAFF competition":"تابع جميع بطولات الاتحاد","Other Links":"روابط أخرى","Sponsors & Partners":"الرعاة والشركاء","About the Saudi Arabian Football Federation":"عن الاتحاد السعودي لكرة القدم","Who governs football in Saudi Arabia":"الجهة المسؤولة عن إدارة كرة القدم في السعودية","Leadership Preview":"لمحة عن القيادة","History at a Glance":"التاريخ في لمحة","Featured Official Documents":"وثائق رسمية مميزة","SAFF's mandate and responsibilities":"اختصاصات الاتحاد ومسؤولياته","Govern Saudi football":"إدارة كرة القدم السعودية","Organise competitions":"تنظيم البطولات","Manage national teams":"إدارة المنتخبات الوطنية","Develop the game":"تطوير اللعبة","Regulate stakeholders":"تنظيم الجهات ذات العلاقة","Represent Saudi football internationally":"تمثيل كرة القدم السعودية دوليًا","Federation Impact":"أثر الاتحاد","SAFF Statutes":"النظام الأساسي للاتحاد","Strategic Plan":"الخطة الاستراتيجية","Annual Report":"التقرير السنوي","Governance Framework":"إطار الحوكمة","Useful Resources":"موارد مفيدة","Related News":"أخبار ذات صلة","President and General Secretary":"رئيس الاتحاد والأمين العام","SAFF President":"رئيس الاتحاد","SAFF Board":"مجلس إدارة الاتحاد","Board Member 01":"عضو مجلس الإدارة 01","Board Member 02":"عضو مجلس الإدارة 02","Board Member 03":"عضو مجلس الإدارة 03","Board Member 04":"عضو مجلس الإدارة 04","Board Member 05":"عضو مجلس الإدارة 05","Board Member 06":"عضو مجلس الإدارة 06","Leadership Structure":"هيكل القيادة","Board Regulations":"لائحة مجلس الإدارة","Filter committees:":"تصفية اللجان:","All Committees":"جميع اللجان","SAFF Committees":"لجان الاتحاد","Competitions Committee":"لجنة المسابقات","Professionalism and Players' Status Committee":"لجنة الاحتراف وأوضاع اللاعبين","Social Responsibility and Public Participation Committee":"لجنة المسؤولية الاجتماعية والمشاركة الجماهيرية","Social Responsibility Committee":"لجنة المسؤولية الاجتماعية","Referees Committee":"لجنة الحكام","Technical Committee":"اللجنة الفنية","Discipline and Ethics Committee":"لجنة الانضباط والأخلاق","Appeal Committee":"لجنة الاستئناف","Dispute Resolution Chamber":"غرفة فض المنازعات","Decisions and Circulars":"القرارات والتعاميم","Latest Committee Decision":"أحدث قرارات اللجان","Regulatory Circular":"تعميم تنظيمي","Meeting Minutes":"محضر اجتماع","Procedure Guide":"دليل الإجراءات","Search Official Documents":"بحث الوثائق الرسمية","Search documents...":"ابحث في الوثائق...","Filter by:":"تصفية حسب:","Category · Type · Year · Language":"الفئة · نوع الوثيقة · السنة · اللغة","Discipline and Ethics Regulations":"لائحة الانضباط والأخلاق","Players' Status and Transfer Regulations":"لائحة أوضاع وانتقالات اللاعبين","More Documents":"المزيد من الوثائق","Circulars":"التعاميم","Forms":"النماذج","Governance Policies":"سياسات الحوكمة","Annual Reports":"التقارير السنوية","Archive":"الأرشيف","Need help finding a document?":"هل تحتاج مساعدة في العثور على وثيقة؟","Contact the governance support team.":"تواصل مع فريق دعم الحوكمة.","Partners of the SAFF Group":"شركاء الاتحاد السعودي لكرة القدم","Partnership Stories":"قصص الشراكات","Partner With Us":"كن شريكًا للاتحاد","Reach millions of fans across Saudi football.":"تواصل مع ملايين مشجعي كرة القدم السعودية.","Get In Touch":"تواصل معنا","Key Achievements":"أبرز الإنجازات","Federation founded":"تأسيس الاتحاد","First Asian title":"أول لقب آسيوي","First World Cup appearance":"أول مشاركة في كأس العالم","Women's football growth":"تطور كرة القدم النسائية","Hosting major tournaments":"استضافة بطولات كبرى","Stories from the Archive":"قصص من الأرشيف","Historic Photos and Videos":"صور وفيديوهات تاريخية","Development Programmes":"برامج التطوير","Development Impact":"أثر برامج التطوير","Development News":"أخبار التطوير","Football research, knowledge and innovation.":"الأبحاث والمعرفة والابتكار في كرة القدم.","Technical Analysis":"التحليل الفني","Talent Development":"تطوير المواهب","Football Economics":"اقتصاديات كرة القدم","Medical and Performance":"الطب والأداء","Fans and Media":"الجماهير والإعلام","Governance":"الحوكمة","Research and Publications":"الأبحاث والمنشورات","Featured Research Paper":"بحث مميز","Football Development Report":"تقرير تطوير كرة القدم","Policy Brief":"ورقة سياسات","Research Archive":"أرشيف الأبحاث","Scholarships and Events":"المنح والفعاليات","Research Scholarship":"منحة بحثية","Annual Conference":"المؤتمر السنوي","Knowledge Seminar":"ندوة معرفية","SAFFIR News":"أخبار SAFFIR","Connect with SAFFIR":"تواصل مع SAFFIR","Find a programme:":"ابحث عن برنامج:","Age Group · Audience · Region · Stage":"الفئة العمرية · الجمهور · المنطقة · المرحلة","Programmes":"البرامج","How to Participate":"كيفية المشاركة","Choose a programme":"اختر البرنامج","Review requirements":"راجع المتطلبات","Register":"التسجيل","Track your application":"تابع طلبك","Registration Timeline":"مراحل التسجيل","Registration opens":"فتح التسجيل","Registration closes":"إغلاق التسجيل","Assessment":"التقييم","Programme begins":"بدء البرنامج","Programme Impact":"أثر البرامج","Programme Stories":"قصص البرامج","Find a center:":"ابحث عن مركز:","Region · Center Type":"المنطقة · نوع المركز","Centers and Facilities":"المراكز والمنشآت","Regional Technical Center":"مركز فني إقليمي","National Team Facility":"منشأة للمنتخبات الوطنية","Talent Development Center":"مركز تطوير المواهب","Training Pitches":"ملاعب التدريب","Performance Analysis":"تحليل الأداء","Medical Support":"الدعم الطبي","Coach Education":"تأهيل المدربين","Player Assessment":"تقييم اللاعبين","Events":"الفعاليات","Technical Resources":"الموارد الفنية","Facility Design Guide":"دليل تصميم المنشآت","Pitch Maintenance Guide":"دليل صيانة الملاعب","Facility Classification Standards":"معايير تصنيف المنشآت","Safety Guide":"دليل السلامة","Facilities News":"أخبار المنشآت","Search directory:":"البحث في الدليل:","Region · City · Type · License Status":"المنطقة · المدينة · النوع · حالة الترخيص","Licensed Academies and Clubs":"الأكاديميات والأندية المرخصة","Licensed Academy 01":"أكاديمية مرخصة 01","Licensed Academy 02":"أكاديمية مرخصة 02","Licensed Academy 03":"أكاديمية مرخصة 03","Private Club 01":"نادي خاص 01","Private Club 02":"نادي خاص 02","Private Club 03":"نادي خاص 03","Why Accreditation Matters":"أهمية الاعتماد","Better Governance":"حوكمة أفضل","Qualified Staff":"كوادر مؤهلة","Safe Environment":"بيئة آمنة","Financial Sustainability":"استدامة مالية","Player Experience":"تجربة لاعب أفضل","Application Process":"خطوات التقديم","Create account":"إنشاء حساب","Upload documents":"رفع الوثائق","Licensing decision":"قرار الترخيص","Requirements and Guidance":"المتطلبات والإرشادات","Technical Standards":"المعايير الفنية","Safeguarding Guide":"دليل حماية اللاعبين","Participation Plan Template":"نموذج خطة المشاركة","How do I start an application?":"كيف أبدأ طلب التقديم؟","Which documents are required?":"ما الوثائق المطلوبة؟","How long does assessment take?":"كم تستغرق عملية التقييم؟","How do I renew a licence?":"كيف أجدد الترخيص؟","Saudi National Teams":"المنتخبات الوطنية السعودية","News, fixtures, results and squads from every national team.":"أخبار ومباريات ونتائج وقوائم جميع المنتخبات الوطنية.","Featured Matches":"المباريات المميزة","National Team News":"أخبار المنتخبات الوطنية","Explore the Teams":"استكشف المنتخبات","Latest Squad Announcements":"أحدث إعلانات القوائم","Latest Videos and Features":"أحدث الفيديوهات والمواد","Men's National Teams":"منتخبات الرجال","U-23 National Team":"المنتخب تحت 23 عامًا","U-21 National Team":"المنتخب تحت 21 عامًا","U-20 National Team":"المنتخب تحت 20 عامًا","U-19 National Team":"المنتخب تحت 19 عامًا","U-18 National Team":"المنتخب تحت 18 عامًا","U-17 National Team":"المنتخب تحت 17 عامًا","U-16 National Team":"المنتخب تحت 16 عامًا","U-15 National Team":"المنتخب تحت 15 عامًا","U-14 National Team":"المنتخب تحت 14 عامًا","Men's Team News":"أخبار منتخبات الرجال","Senior Team Squad":"قائمة المنتخب الأول","U-23 Squad":"قائمة تحت 23 عامًا","U-20 Squad":"قائمة تحت 20 عامًا","Videos and Highlights":"الفيديوهات والملخصات","Women's National Teams":"منتخبات السيدات","Women's National Team":"المنتخب الوطني للسيدات","Women's National Team U20":"منتخب السيدات تحت 20 عامًا","Women's National Team U17":"منتخب السيدات تحت 17 عامًا","Girls' National Team U15":"منتخب الفتيات تحت 15 عامًا","Women's Team News":"أخبار منتخبات السيدات","Women's Senior Squad":"قائمة منتخب السيدات الأول","Women's U20 Squad":"قائمة السيدات تحت 20 عامًا","Women's U17 Squad":"قائمة السيدات تحت 17 عامًا","Futsal National Teams":"منتخبات الصالات","Futsal National Team U20":"منتخب الصالات تحت 20 عامًا","Futsal National Team U17":"منتخب الصالات تحت 17 عامًا","Women's National Futsal Team":"منتخب السيدات لكرة قدم الصالات","Futsal News":"أخبار الصالات","Current Squads":"القوائم الحالية","Senior Futsal Squad":"قائمة منتخب الصالات الأول","U20 Futsal Squad":"قائمة الصالات تحت 20 عامًا","Women's Futsal Squad":"قائمة منتخب السيدات للصالات","Futsal Videos":"فيديوهات الصالات","Team Name":"اسم المنتخب","Official team page with news, fixtures, results, squad and staff.":"الصفحة الرسمية للمنتخب وتشمل الأخبار والمباريات والنتائج والقائمة والجهاز الفني.","Match Information":"معلومات المباراة","Goalkeeper":"حارس مرمى","Defender":"مدافع","Midfielder":"لاعب وسط","Forward":"مهاجم","Head Coach":"المدرب الرئيسي","Assistant Coach":"المدرب المساعد","Goalkeeping Coach":"مدرب الحراس","Team Statistics":"إحصاءات المنتخب","Matches":"المباريات","Wins":"الانتصارات","Goals":"الأهداف","Titles":"البطولات","Videos and Photos":"الفيديوهات والصور","Players, tournaments, rankings and streams from the national esports team.":"اللاعبون والبطولات والتصنيف والبث للمنتخب الإلكتروني.","Current Roster":"القائمة الحالية","Player 01":"اللاعب 01","Player 02":"اللاعب 02","Player 03":"اللاعب 03","Player 04":"اللاعب 04","Team Manager":"مدير المنتخب","Rankings and Achievements":"التصنيف والإنجازات","Global rank":"التصنيف العالمي","Saudi Football Legends":"أساطير كرة القدم السعودية","Filter legends:":"تصفية الأساطير:","Era · Position · Team · Achievement":"الفترة · المركز · المنتخب · الإنجاز","Featured Legends":"الأساطير المميزة","Legend 01":"أسطورة 01","Legend 02":"أسطورة 02","Legend 03":"أسطورة 03","Legend 04":"أسطورة 04","Legend 05":"أسطورة 05","Legend 06":"أسطورة 06","Record":"الرقم القياسي","Value":"القيمة","Most Appearances":"الأكثر مشاركة","Top Scorer":"الهداف التاريخي","Most Captaincies":"الأكثر حملًا لشارة القيادة","Player Name":"اسم اللاعب","Stories and Memories":"قصص وذكريات","Archive Photos and Videos":"صور وفيديوهات أرشيفية","Saudi football's competitions":"بطولات كرة القدم السعودية","All Competitions":"جميع البطولات","Competition News":"أخبار البطولات","King's Cup":"كأس الملك","Current Matches":"المباريات الحالية","Women's Premier League":"الدوري الممتاز للسيدات","SAFF Women's Cup":"كأس الاتحاد للسيدات","Saudi Women's Super Cup":"كأس السوبر السعودي للسيدات","Women's Premier Challenge Cup":"كأس التحدي الممتاز للسيدات","Women's 1st Division League":"دوري الدرجة الأولى للسيدات","Women's 2nd Division League":"دوري الدرجة الثانية للسيدات","Women's Youth Categories":"فئات السيدات السنية","Women's Competition News":"أخبار بطولات السيدات","Women's Futsal Tournament":"بطولة السيدات لكرة قدم الصالات","Beach Soccer 1st Division League":"دوري الدرجة الأولى لكرة القدم الشاطئية","Futsal and Beach News":"أخبار الصالات والشاطئية","Competition Name":"اسم البطولة","Competition Overview":"نظرة عامة على البطولة","Competition Name is a national football competition organised by the Saudi Arabian Football Federation.":"اسم البطولة هو مسابقة وطنية لكرة القدم ينظمها الاتحاد السعودي لكرة القدم.","The competition brings together participating clubs across the season under a defined format, schedule and qualification pathway. This section provides users with a clear introduction to the competition, its purpose, history and role within Saudi football.":"تجمع البطولة الأندية المشاركة طوال الموسم وفق نظام وجدول ومسار تأهل محدد. يقدم هذا القسم تعريفًا واضحًا بالبطولة وأهدافها وتاريخها ودورها في كرة القدم السعودية.","Further information is available through the sections for previous champions, top scorers, participating clubs, standings, fixtures and results.":"يمكن الاطلاع على المزيد من المعلومات من خلال أقسام الأبطال السابقين والهدافين والأندية المشاركة والترتيب والمباريات والنتائج.","Competition Format":"نظام البطولة","Current Season":"الموسم الحالي","Venues":"الملاعب","Where to Watch":"أين تشاهد","Season":"الموسم","Champion":"البطل","Runner-up":"الوصيف","Final":"النهائي","Rank":"الترتيب","Player":"اللاعب","Club":"النادي","Season Circular":"تعميم الموسم","Club Guide":"دليل الأندية","Broadcast Policy":"سياسة البث","Competition Videos":"فيديوهات البطولة","Filter events:":"تصفية الأحداث:","Date · Team · Competition · Event Type":"التاريخ · المنتخب · البطولة · نوع الحدث","Events Timeline":"الخط الزمني للأحداث","Switch between a chronological timeline and a standard list.":"التبديل بين العرض الزمني والقائمة التقليدية.","Competition Draw":"قرعة البطولة","National Team · World Cup · Miami":"المنتخب الوطني · كأس العالم · ميامي","National Team · World Cup · Atlanta":"المنتخب الوطني · كأس العالم · أتلانتا","National Team · World Cup · Houston":"المنتخب الوطني · كأس العالم · هيوستن","Domestic Competition · Riyadh":"بطولة محلية · الرياض","Upcoming Matches":"المباريات القادمة","Never miss an event":"لا تفوّت أي حدث","Export or subscribe to the SAFF calendar.":"صدّر رزنامة الاتحاد أو اشترك بها.","Subscribe":"اشترك","Add events to your calendar":"أضف الأحداث إلى رزنامتك","Export the current selection or subscribe.":"صدّر الاختيارات الحالية أو اشترك.","International Match Windows":"فترات المباريات الدولية","Annual FIFA Windows":"فترات الفيفا السنوية","March Window":"فترة مارس","June Window":"فترة يونيو","September Window":"فترة سبتمبر","November Window":"فترة نوفمبر","National Team Fixtures":"مباريات المنتخبات الوطنية","Related Documents":"وثائق ذات صلة","International Match Calendar":"رزنامة المباريات الدولية","Player Release Guidance":"إرشادات إتاحة اللاعبين","Competition Calendar":"رزنامة البطولات","Related Team News":"أخبار المنتخبات ذات الصلة","Filter:":"تصفية:","Date · Team · Location":"التاريخ · المنتخب · الموقع","Upcoming Events":"الأحداث القادمة","Past Events":"الأحداث السابقة","Rules and Regulations":"القواعد واللوائح","Browse by Topic":"تصفح حسب الموضوع","Discipline":"الانضباط","Safeguarding":"حماية اللاعبين","Anti-Doping":"مكافحة المنشطات","Policies":"السياسات","Player Status & Transfers":"أوضاع وانتقالات اللاعبين","Most Used Documents":"الوثائق الأكثر استخدامًا","SAFF Handbook":"دليل الاتحاد","Player Status and Transfer Regulations":"لائحة أوضاع وانتقالات اللاعبين","Latest Regulatory News":"آخر الأخبار التنظيمية","Search Rules":"بحث القواعد","Search rules...":"ابحث في القواعد...","Category · Stakeholder · Season · Language":"الفئة · الجهة المستفيدة · الموسم · اللغة","Rules for the Current Season":"قواعد الموسم الحالي","SAFF Rules":"قواعد الاتحاد","Player Registration Rules":"قواعد تسجيل اللاعبين","Football Agent Rules":"قواعد وكلاء كرة القدم","Definitions":"التعريفات","Membership":"العضوية","Related Decisions and News":"القرارات والأخبار ذات الصلة","Search Regulations":"بحث اللوائح","Search regulations...":"ابحث في اللوائح...","Competition · Category · Season · Year · Language":"البطولة · الفئة · الموسم · السنة · اللغة","Professionalism Regulations":"لوائح الاحتراف","Circulars and Decisions":"التعاميم والقرارات","Circular 01":"تعميم 01","Circular 02":"تعميم 02","Decision 01":"قرار 01","Decision 02":"قرار 02","Regulatory News":"الأخبار التنظيمية","Lead Official Story":"الخبر الرسمي الرئيسي","Press Release 01":"بيان صحفي 01","Press Release 02":"بيان صحفي 02","Press Release 03":"بيان صحفي 03","Photos and Videos":"الصور والفيديوهات","Apply for upcoming matches and events.":"قدّم طلب اعتماد للمباريات والفعاليات القادمة.","Apply Now":"قدّم الآن","Show me:":"عرض:","All News · Category · Team · Competition · Year":"جميع الأخبار · الفئة · المنتخب · البطولة · السنة","Receive the latest SAFF news.":"استلم أحدث أخبار الاتحاد.","Filter media:":"تصفية الوسائط:","Photos · Videos · Team · Competition · Event · Date":"الصور · الفيديوهات · المنتخب · البطولة · الحدث · التاريخ","Featured Gallery":"المعرض المميز","Latest Featured Gallery":"أحدث معرض مميز","All Media":"جميع الوسائط","Media Usage Policy":"سياسة استخدام الوسائط","Photography Guidelines":"إرشادات التصوير","Brand Guidelines":"دليل الهوية","Choose a service":"اختر الخدمة","Complete the request":"أكمل الطلب","Track progress":"تابع الحالة","Apply for access to SAFF matches, competitions and events.":"قدّم للحصول على اعتماد لمباريات وبطولات وفعاليات الاتحاد.","Competition Accreditation":"اعتماد بطولة","Match Accreditation":"اعتماد مباراة","Event Accreditation":"اعتماد فعالية","Valid Press Card":"بطاقة صحفية سارية","Assignment Letter":"خطاب تكليف","Media Organisation Details":"بيانات الجهة الإعلامية","Valid ID":"هوية سارية","Create media profile":"إنشاء ملف إعلامي","Choose opportunity":"اختر الفرصة","Submit application":"إرسال الطلب","Receive decision":"استلام القرار","Press Card":"البطاقة الصحفية","Identification":"الهوية","Media Organisation Letter":"خطاب الجهة الإعلامية","Who can apply?":"من يحق له التقديم؟","How long does approval take?":"كم يستغرق اعتماد الطلب؟","Can I edit my application?":"هل يمكن تعديل الطلب؟","Where do I collect accreditation?":"أين أستلم الاعتماد؟","Start a new media accreditation application.":"ابدأ طلب اعتماد إعلامي جديد.","Select Payment Type":"اختر نوع الدفع","Registration Fee":"رسوم التسجيل","Competition Fee":"رسوم البطولة","Fine or Penalty":"غرامة أو مخالفة","Course Fee":"رسوم الدورة","Other Service":"خدمة أخرى","Enter Payment Reference":"أدخل الرقم المرجعي للدفع","ID or Organisation Number":"رقم الهوية أو المنشأة","Continue":"متابعة","Item":"البند","Reference":"المرجع","Amount":"المبلغ","VAT":"الضريبة","Total":"الإجمالي","Service Payment":"دفعة خدمة","Mada":"مدى","Refunds and Support":"الاسترداد والدعم","How do I request a refund?":"كيف أطلب استردادًا؟","What happens if payment fails?":"ماذا يحدث عند فشل الدفع؟","How do I download a receipt?":"كيف أحصل على الإيصال؟","How do I contact support?":"كيف أتواصل مع الدعم؟","Find a course:":"ابحث عن دورة:","Category · Audience · Location · Delivery Type · Date":"الفئة · الجمهور · الموقع · طريقة التقديم · التاريخ","Course Categories":"فئات الدورات","Coaching":"التدريب","Refereeing":"التحكيم","Sports Administration":"الإدارة الرياضية","Club Management":"إدارة الأندية","Grassroots Certificate":"شهادة كرة القدم المجتمعية","Elite Youth Licence":"رخصة تدريب النخبة للشباب","Goalkeeping Module":"دورة تدريب حراس المرمى","Futsal Coaching":"تدريب كرة قدم الصالات","Course begins":"بدء الدورة","Certification":"إصدار الشهادة","How to Register":"كيفية التسجيل","Choose a course":"اختر الدورة","Pay fee":"سداد الرسوم","Receive confirmation":"استلام التأكيد","Training FAQ":"أسئلة الدورات الشائعة","Who is eligible?":"من المؤهل؟","How are courses delivered?":"كيف تقدم الدورات؟","Do courses include certification?":"هل تشمل الدورات شهادة؟","Can I cancel a registration?":"هل يمكن إلغاء التسجيل؟","Careers at SAFF":"التوظيف في الاتحاد","Search Vacancies":"البحث عن الوظائف","Keywords, department or location...":"الكلمات المفتاحية أو الإدارة أو الموقع...","Purpose and Impact":"الهدف والأثر","Career Development":"التطور المهني","Inclusive Workplace":"بيئة عمل شاملة","Employee Benefits":"مزايا الموظفين","Football Environment":"بيئة كرة القدم","National Vision":"الرؤية الوطنية","Digital Product Manager":"مدير منتج رقمي","Football Operations Specialist":"أخصائي عمليات كرة القدم","Learning and Development Officer":"مسؤول التعلم والتطوير","Commercial Partnerships Executive":"مسؤول الشراكات التجارية","Internships and Graduate Opportunities":"فرص التدريب والخريجين","Graduate Programme":"برنامج الخريجين","Internship Programme":"برنامج التدريب","Search vacancies":"البحث عن الوظائف","Interview":"المقابلة","Offer":"العرض الوظيفي","Create a Job Alert":"إنشاء تنبيه وظيفي","Be notified when relevant roles are published.":"احصل على إشعار عند نشر وظائف مناسبة.","Create Alert":"إنشاء تنبيه","How can we help?":"كيف يمكننا مساعدتك؟","Enter your question...":"اكتب سؤالك...","How do I find a match date?":"كيف أجد موعد مباراة؟","How do I apply for a service?":"كيف أقدم على خدمة؟","How do I track a request?":"كيف أتابع الطلب؟","How do I contact SAFF?":"كيف أتواصل مع الاتحاد؟","Where can I find regulations?":"أين أجد اللوائح؟","Select Request Type":"اختر نوع الطلب","Choose type":"اختر النوع","Enter details":"أدخل التفاصيل","Attach documents":"أرفق المستندات","Submit request":"إرسال الطلب","Track status":"متابعة الحالة","Track Your Request":"تتبع طلبك","Email or Mobile Number":"البريد الإلكتروني أو رقم الجوال","Response Times":"مدة الاستجابة","Escalation Channels":"قنوات التصعيد","Data Privacy":"خصوصية البيانات","Service Rating":"تقييم الخدمة","How do I submit a request?":"كيف أرسل طلبًا؟","How do I track it?":"كيف أتابعه؟","When should I expect a response?":"متى أتوقع الرد؟","Featured Applications":"التطبيقات المميزة","SAFF App":"تطبيق الاتحاد","National Teams App":"تطبيق المنتخبات الوطنية","Competitions App":"تطبيق البطولات","Learning App":"تطبيق التعلم","App Features":"مزايا التطبيقات","News and Notifications":"الأخبار والتنبيهات","Video Content":"المحتوى المرئي","Personal Profile":"الملف الشخصي","App Screenshots":"لقطات التطبيقات","Support and Privacy":"الدعم والخصوصية","App Support Guide":"دليل دعم التطبيقات","Search FAQs before contacting us...":"ابحث في الأسئلة الشائعة قبل التواصل معنا...","Contact Categories":"فئات التواصل","Full Name":"الاسم الكامل","Email Address":"البريد الإلكتروني","Subject":"الموضوع","Message":"الرسالة","Submit":"إرسال","General":"عام","Phone":"الهاتف","Sunday–Thursday":"الأحد–الخميس","SAFF Headquarters · Al Yasmin District · Riyadh":"مقر الاتحاد · حي الياسمين · الرياض","Follow SAFF":"تابع الاتحاد","Live and Upcoming Matches":"المباريات المباشرة والقادمة","Browse content:":"تصفح المحتوى:","Getting to the Stadium":"الوصول إلى الملعب","Fan Guidance":"إرشادات الجماهير","Membership and Benefits":"العضوية والمزايا","Member Benefits":"مزايا الأعضاء","Ticket Priority":"أولوية التذاكر","Exclusive Content":"محتوى حصري","Store Offers":"عروض المتجر","Join the Fan Community":"انضم إلى مجتمع الجماهير","Receive fan news, offers and matchday updates.":"استلم أخبار الجماهير والعروض وتحديثات يوم المباراة.","Find tickets:":"ابحث عن تذاكر:","Team · Competition · Date":"المنتخب · البطولة · التاريخ","Available Tickets":"التذاكر المتاحة","Check Ticket Status":"التحقق من حالة التذكرة","Order Number":"رقم الطلب","Check Status":"التحقق","Ticketing FAQ":"أسئلة التذاكر الشائعة","How do I buy a ticket?":"كيف أشتري تذكرة؟","How will I receive it?":"كيف أستلمها؟","Can I request a refund?":"هل يمكن طلب استرداد؟","Official Store":"المتجر الرسمي","Featured Products":"المنتجات المميزة","Clothing":"الملابس","Accessories":"الإكسسوارات","Kids":"الأطفال","Gifts":"الهدايا","Signed Products":"المنتجات الموقعة","Latest Products":"أحدث المنتجات","Shopping Support":"دعم التسوق","Delivery":"التوصيل","Returns":"الاستبدال والاسترجاع","Size Guide":"دليل المقاسات","Customer Support":"خدمة العملاء","Accessibility Tools":"أدوات إمكانية الوصول","Colour Vision Mode":"وضع عمى الألوان","Report an Accessibility Issue":"الإبلاغ عن مشكلة في إمكانية الوصول","Page or Service":"الصفحة أو الخدمة","Issue Type":"نوع المشكلة","Description":"الوصف","Contact Details":"بيانات التواصل","Search the SAFF website...":"ابحث في موقع الاتحاد...","Search results page 1":"صفحة نتائج البحث 1","Filter results:":"تصفية النتائج:","Pages · News · Teams · Competitions · Documents · Services":"الصفحات · الأخبار · المنتخبات · البطولات · الوثائق · الخدمات","Find Out More":"اعرف المزيد","Read more":"اقرأ المزيد","Sign in":"تسجيل الدخول","View Profile":"عرض الملف","View Role":"عرض الوظيفة","View Event":"عرض الحدث","View":"طريقة العرض","1000+|Participants":"1000+|مشارك","1000+|Players supported":"1000+|لاعب مدعوم","12|Global rank":"12|التصنيف العالمي","13|Regional associations":"13|اتحادًا إقليميًا","14|Wins":"14|انتصارًا","17|Regional centers":"17|مركزًا إقليميًا","18|Wins":"18|انتصارًا","1956|Founded":"1956|سنة التأسيس","3|Asian Cup titles":"3|ألقاب كأس آسيا","3|Titles":"3|بطولات","500+|Coaches trained":"500+|مدرب مؤهل","6|Tournaments":"6|بطولات","6|World Cup appearances":"6|مشاركات في كأس العالم","9|Programmes":"9|برامج","Contact the research and knowledge team.":"تواصل مع فريق الأبحاث والمعرفة.","Explore SAFF committees and their responsibilities.":"استكشف لجان الاتحاد واختصاصاتها.","Interviews":"مقابلات","Joined FIFA":"الانضمام إلى FIFA","Leadership":"القيادة","President":"الرئيس","Publications":"المنشورات","Saudi Youth Cup":"كأس الشباب السعودي","Scholarships":"المنح","Sign Up":"إنشاء حساب","Submit Report":"إرسال البلاغ","Vice President":"نائب الرئيس","Women's Team Squad":"قائمة منتخب السيدات","SAFF WIREFRAMES · APPROVED IA":"المخططات الهيكلية للاتحاد · الهيكل المعتمد","Desktop 1440px":"سطح المكتب 1440px","Mobile 390px":"الجوال 390px","Saudi Arabian Football Federation, governing body for football in Saudi Arabia since 1956.":"الاتحاد السعودي لكرة القدم، الجهة المسؤولة عن إدارة كرة القدم في المملكة منذ عام 1956.","Saudi Arabian Football Federation 1956 to 2025. All rights reserved.":"الاتحاد السعودي لكرة القدم 1956–2025. جميع الحقوق محفوظة.","LOGO":"الشعار","IMAGE":"صورة","HIGHLIGHT IMAGE":"صورة مميزة","VIDEO":"فيديو","PROFILE":"صورة شخصية","PARTNER":"شريك","PRODUCT":"منتج","CONTENT":"محتوى","MAP":"خريطة","SUPPORT IMAGE":"صورة داعمة","BRAND IMAGE":"صورة الهوية","Match Report":"تقرير المباراة","Buy Tickets":"شراء التذاكر","Download Now":"تنزيل الآن","Go":"عرض","Event":"حدث","EVENT":"حدث","MATCH":"مباراة","Feature":"ميزة","Features":"مواد مميزة","Highlights":"ملخصات","Training":"تدريب","Session":"جلسة","Article":"مقال","Last Match":"المباراة السابقة","Following Match":"المباراة التالية","Stadium name":"اسم الملعب","Partner offer title":"عنوان عرض الشريك","Save on this offer":"استفد من العرض","New 2026 Kit":"الطقم الجديد 2026","Product name":"اسم المنتج","Buy Now":"اشتر الآن","See More":"عرض المزيد","Everything":"الكل","Enter your search term here...":"أدخل كلمة البحث...","Select Team":"اختر المنتخب","Choose...":"اختر...","Still can't find what you're looking for?":"لم تجد ما تبحث عنه؟","Sign In":"تسجيل الدخول","Welcome back":"مرحبًا بعودتك","Email address":"البريد الإلكتروني","Forgot your password?":"نسيت كلمة المرور؟","SIGN IN":"تسجيل الدخول","No account?":"ليس لديك حساب؟","Page not found":"الصفحة غير موجودة","The page you are looking for is unavailable. Try the homepage instead.":"الصفحة التي تبحث عنها غير متاحة. انتقل إلى الصفحة الرئيسية.","Go to Homepage":"الانتقال إلى الرئيسية","Powered and protected by SAFF partners":"بدعم وحماية شركاء الاتحاد","By Date":"حسب التاريخ","Type of event":"نوع الحدث","Event title":"عنوان الحدث","Course":"دورة","Riyadh":"الرياض","Full time":"دوام كامل","Column one":"العمود الأول","Column two":"العمود الثاني","Column three":"العمود الثالث","Column four":"العمود الرابع","Item 01":"العنصر 01","Item 02":"العنصر 02","Item 03":"العنصر 03","Question one":"السؤال الأول","Question two":"السؤال الثاني","Question three":"السؤال الثالث","Key figure":"مؤشر رئيسي","Submit the request":"أرسل الطلب","View Details":"عرض التفاصيل"};
+const AR_COMPONENT_PHRASES = [
+  ["event calendar","رزنامة الأحداث"],
+  ["competition overview","نظرة عامة على البطولة"],
+  ["hero","قسم رئيسي"],
+  ["carousel","عرض متحرك"],
+  ["full width","عرض كامل"],
+  ["news grid","شبكة أخبار"],
+  ["card grid","شبكة بطاقات"],
+  ["profile grid","شبكة ملفات"],
+  ["document list","قائمة وثائق"],
+  ["partner logo strip","شبكة شعارات الشركاء"],
+  ["link list","قائمة روابط"],
+  ["match module","وحدة مباريات"],
+  ["media gallery","معرض وسائط"],
+  ["filter tabs","تبويبات تصفية"],
+  ["filter bar","شريط تصفية"],
+  ["search bar","شريط بحث"],
+  ["data table","جدول بيانات"],
+  ["responsive","متجاوب"],
+  ["single column","عمود واحد"],
+  ["two columns","عمودان"],
+  ["three columns","ثلاثة أعمدة"],
+  ["multiple columns","عدة أعمدة"],
+  ["2 column","عمودان"],
+  ["3 column","ثلاثة أعمدة"],
+  ["4 column","أربعة أعمدة"],
+  ["pagination","ترقيم الصفحات"],
+  ["timeline/list choice","اختيار الخط الزمني أو القائمة"],
+  ["cards plus link list","بطاقات وقائمة روابط"],
+  ["process steps","خطوات الإجراء"],
+  ["accordion","قائمة قابلة للفتح"],
+  ["form","نموذج"],
+  ["jobs list","قائمة وظائف"],
+  ["application grid","شبكة تطبيقات"],
+  ["map and directory","خريطة ودليل"],
+  ["statistics","إحصاءات"],
+  ["content","محتوى"],
+  ["quick links","روابط سريعة"],
+  ["cta banner","شريط دعوة"],
+  ["product grid","شبكة منتجات"],
+  ["results list","قائمة نتائج"],
+  ["offers","عروض"],
+  ["feature row","صف مميز"],
+  ["quick access bar","شريط وصول سريع"],
+  ["partner links","روابط الشركاء"],
+  ["auth actions","إجراءات الدخول"],
+  ["note link","رابط إضافي"],
+  ["legend grid","شبكة الأساطير"]
+];
+
+function translateArabicText(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    const raw=node.nodeValue;
+    const trimmed=raw.trim();
+    if(!trimmed) return;
+    let translated=AR_EXACT[trimmed];
+    if(!translated && /[A-Za-z]/.test(trimmed)){
+      translated=trimmed;
+      AR_COMPONENT_PHRASES.forEach(pair=>{
+        translated=translated.replace(new RegExp(pair[0],"gi"),pair[1]);
+      });
+    }
+    if(translated && translated!==trimmed){
+      node.nodeValue=raw.replace(trimmed,translated);
+    }
+  });
+}
+
+function applyArabicDirection(){
+  document.documentElement.lang="ar";
+  document.documentElement.dir="rtl";
+  document.body.dir="rtl";
+  const page=document.getElementById("page");
+  if(page) page.dir="rtl";
+}
+
+function draw(){
+  const p=PAGES[state.idx];
+  const mob = state.device==="mobile";
+  elDevice.style.width = mob? "390px":"1440px";
+  elDevice.classList.toggle("mob", mob);
+  elSize.textContent = mob? "390px":"1440px";
+  const title = `${p.sec} / ${p.name} / ${mob?"الجوال":"سطح المكتب"}`;
+  elTitle.textContent = title;
+  elCrumb.textContent = title;
+  elSel.value = state.idx;
+  [...elChips.querySelectorAll(".chip")].forEach(c=>c.classList.toggle("on", +c.dataset.i===state.idx));
+  document.querySelectorAll("#toggle button").forEach(b=>b.classList.toggle("on", b.dataset.d===state.device));
+  elPage.innerHTML = renderPage(p);
+  applyArabicDirection();
+  translateArabicText(document.body);
+}
+draw();
+</script>
+</body>
+</html>
